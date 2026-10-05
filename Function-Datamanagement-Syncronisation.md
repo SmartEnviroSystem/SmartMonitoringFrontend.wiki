@@ -1,0 +1,1 @@
+Die Seite "Synchronisation" dient dem Zweck die Synchronisation von Daten aus der Instanz, auf der die Seite "Synchronisation" aktiviert wurde, zu einer Master-Instanz zu ermöglichen. Es werden die Daten aus einer konfigurierbaren Tabelle zum Master Synchronisiert, sobald der Nutzer auf die Synchronisations-Schaltfläche drückt. Der Fortschritt der Synchronisation wird angezeigt.
