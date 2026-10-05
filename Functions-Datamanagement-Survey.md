@@ -1,0 +1,1 @@
+Die Seite "Umfrage" stellt eine Oberfläche dar, um Daten von Endnutzern zu sammeln. Dazu wird die Oberfläche mit Fragen und Zuweisungen von Fragen zu Tabellenspalten konfiguriert.
