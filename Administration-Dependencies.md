@@ -1,17 +1,19 @@
-Das SmartMonitoringFrontend nutzt die folgenden MicroServices und Komponenten:
+# Dependencies
+
+The SmartmonitoringFrontend uses the following microservices and components:
 
 # SWAC
 
-SWAC stellt die GUI-Komponenten für die Benutzeroberfläche zur Verfügung.
+SWAC provides de GUI Components for the user interface.
 
 # SmartMonitoringBackend
 
-Das SmartMonitoringBackend stellt die REST-Schnittstellen für die Organisation von Messgeräten / Organisationsobjekten etc. und die Locations zur Verfügung.
+The SmartMonitoringBackend provides the REST interfaces for organising measuring devices / organisational objects, etc., and the location.
 
 # SmartData
 
-Der Zugriff auf erfasste Messwerte erfolgt über das SmartData. Auch werden hierüber weitere, vom Frontend benötigte Tabellen verwaltet und Zugegriffen.
+Access to recorded measurments values is provided via SmartData. Additional tables required by the frontend are also managed and accessed through it. / This System is also used to manage and access other tables required by the frontend.
 
 # SmartDataLyzer
 
-SmartDataLyzer wird für die Statistikanzeigen und die Statusberechnung verwendet.
+SmartDataLyser is used for statistics displays and status calculation.

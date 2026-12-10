@@ -1,9 +1,9 @@
-# Funktionalitäten
+# Functionalities
 
-## Allgemein
+## General
 
-Um eine Funktionalät aktivierbar bzw. deaktivierbar zu machen, muss unter 
-dem Pfad `data/admin/functions/functions.json` ein neuer Datensatz angelegt werden.
+To make a functionality toggleable, a new record must be created under the path `data/admin/functions/functions.json`.
+
 ```json
 {
     "id": 2,
@@ -36,28 +36,32 @@ dem Pfad `data/admin/functions/functions.json` ein neuer Datensatz angelegt werd
     ]
 }
 ```
-- `id` ist eine fortlaufende ID aller Funktionalitäten
-- `parent` erlaubt es Funktionalitäten mit einer übergeordnenten Funktionalität zu verbinden (Die Kinder werden entsprechend visuell dargestellt)
-- `name` der Funktionalität
-    - unter `data/languages/` kann der Anzeigename und eine Beschreibung angegeben werden. Dies wird dann entsprechend mit angezeigt.
-- `state` definiert wie der Status (aktiviert oder deaktiviert) überprüft wird
-- `activate` definiert wie eine Funktionalität aktiviert wird
-- `deactivate` definiert wie eine Funktionalität deaktiviert wird
-- Im obigen Beispiel wurden die Daten aus der Tabelle `tbl_systemconfiguration` ausgelesen bzw. manipuliert. Der Datensatz muss dafür zuvor in der Datenbank angelegt werden. Dann kann dieser mit seiner `id` (hier 18) entsprechende in der Konfiguration von `state`, `activate` und `deactivate` verwendet werden.
 
-## Komponenten/Plugins aktivieren bzw. deaktivieren
-Um eine Komponente bzw. ein Plugin vom Admin aktivierbar bzw. deaktivierbar zu machen, muss zusätzlich zu dem Anlegen einen neunen Datensatzes unter `data/admin/functions/functions.json` das Attribute `activeOn` bei der Konfigurationsdatei der Komponente angegeben werden.
+- `id` is a consecutive ID for all functionalities
+- `parent` allows a functionality to be connected to a parent functionality, with the child items being displayed visually accordingly
+- `name` of the functionality
+  - under `data/languages/`, the display name and description can be specified, which are then displayed accordingly
+- `state` defines how the status (enabled or disabled) is checked
+- `activate` defines how a functionality is activated
+- `deactivate` defines how a functionality is deactivated
+- In the example above, data from the table `tbl_systemconfiguration` was read and manipulated. The record must first be created in the database, after which it can be used in the configuration of `state`, `activate`, and `deactivate` using its `id` (here 18)
+
+## Activating and deactivating components/plugins
+
+To make a component or plugin toggleable in the admin area, in addition to creating a new record under `data/admin/functions/functions.json`, the `activeOn` attribute must be specified in the component configuration file.
+
 ```js
 window['datashowmodal_datamap_options'] = {
     activeOn: {
-        fromName: 'tbl_systemconfiguration', // Name of the datatable
+        fromName: 'tbl_systemconfiguration', // Name of the data table
         fromWheres: {
             filter: 'ckey,eq,func_datamap_datashowmodal&filter=active,eq,true'
         }
     }
 }
 ```
-- `activeOn` enthält einen `datarequestor`. 
-- **Wichtig:** 
-    - Wenn mit dem `datarequestor` Daten zurückgeliefert werden, wird die Komponente aktiviert.
-    - sonst wird die Komponente deaktiviert
+
+- `activeOn` contains a `datarequestor`
+- **Important**
+  - If data is returned by the `datarequestor`, the component is enabled
+  - otherwise, the component is disabled

@@ -1,274 +1,329 @@
-Mit der Anzeige-Seite für ObservedObjekts können alle Informationen über ein solches bobachtes Gerät zugegriffen werden. Von hier findet der Nutzer auch die notwendigen Informationen um einen externen Datenzugriff zu realisieren.
-
-## Funktion 1: Seitenaufruf
-
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein beobachtbares Objekt angelegt
-
-Vorgehen:
-1. Seite Aufrufen
-   * Über "Anlagen / Geräte" / "Liste" auf eines der dargestellten Objekte klicken
-   * Es wird die Übersichtsseite zum Objekt angezeigt
-
-## Funktion 2: Übersichtsseite ohne Dateien
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-   * Über das Home-Symbol im linken Menü kann die Übersicht jederzeit erreicht werden
-2. Inhalte der Übersicht
-   * Bei der Anzahl der bisher hochgeladenen Dateien wird 0 angezeigt.
-   * Auf der Übersichtsseite befindet sich ein Button zum Upload-Formular für Dateien
-   * Beim Klick auf den Upload-Button wird man zur Upload-Seite weitergeleitet, das Objekt von dem man gekommen ist, ist vorausgewählt
-
-## Funktion 3: Anzeige der Kindobjekte
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-Vorgehen:
-1. Kindübersicht aufrufen
-   * Über Kindobjekte-Button im linken Menü kann die Kindübersicht jederzeit aufgerufen werden
-2. Inhalte der Kindübersicht: Keine Kindgeärte
-   * Besitzt die Anlage / das Gerät keine untergeordneten Anlagen oder Geräte wird hier eine entsprechende Meldung angezeigt
-3. Inhalte der Kindübersicht: Kindgeräte vorhanden
-   * Besitzt die Anlage / das Geräte untergeordnete Anlagen oder Geräte werden diese hier aufgelistet.
-   * Mit einem Klick auf den Namen des Kindes kommt man zu dessen Übersichtsseite
-
-## Funktion 4: Anzeige erfassbarer Daten
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-Vorgehen:
-1. Anzeige aufrufen
-   * Über den Datenbank-Button im linken Menü kann die Anzeige erfassbarer Daten jederzeit aufgerufen werden
-2. Inhalte der Anzeige: Gerät sammelt keine Daten
-   * Sammelt das Gerät keine Daten wird hier eine entsprechende Meldung angezeigt
-3. Inhalte der Anzeige: Gerät sammelt Daten
-   * Es werden der Name des Messwerts, eine Beschreibung dessen und die verwendete Basiseinheit (sofort vorhanden) angezeigt.
-   * Beim Überfahren des Messwertnamens mit der Maus wird die Beschreibung des Messwerttyps angezeigt.
-
-## Funktion 5: Daten Verknüpfen
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Es gibt ein weiteres Objekt mit Datensätzen
-
-1. Verknüpfungsanzeige aufrufen
-   * Über den Verknüpfungs-Button im linken Menü kann die Anzeige der verknüpften Daten aufgerufen werden
-2. Inhalte der Anzeige
-   * Es gibt ein Auswahlfeld für die Auswahl des Objekts, aus dessen Datenbestand ein Datensatz verknüpft werden soll. Hier werden alle Objekte angezeigt, die für die Datenerfassung konfiguriert sind
-   * Es gibt ein Eingabefeld für die Suche nach einem Datensatz.
-     * Mit Doppelklick auf das Eingabefeld (Firefox) wird die Liste der Datensätze angezeigt
-     * Mit Eingabe einer Zeichenfolge in das Eingabefeld werden die passenden Datensätze angezeigt
-   * Wurde im Eingabefeld ein Datensatz ausgewählt, werden dessen Werte unter dem Eingabefeld angezeigt
-   * Wird die Auswahl im Eingabefeld geändert, wird auch die Anzeige unter dem Eingabefeld geändert
-   * Wird nichts ausgewählt, wird hier auch nichts angezeigt
-   * Wird die Auswahl des verknüpften Objekts verändert, wird die Liste der Möglichkeiten im Eingabefeld für den Datensatz entsprechend angepasst
-   * Über den Speichern Button wird die Verknüpfung in der Datenbank gespeichert
-
-## Funktion 6: Verknüpfte Daten anzeigen
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Es gibt ein weiteres Objekt mit Datensätzen
-
-1. Verknüpfungsanzeige aufrufen
-   * Über den Verknüpfungs-Button im linken Menü kann die Anzeige der verknüpften Daten aufgerufen werden
-2. Verknüpfung vorhanden
-   * Wird die Seite neu geladen, nachdem eine Verknüpfung gespeichert wurde, werden die Daten des verknüpften Datensatzes direkt beim Aufruf der Verknüpfungsanzeige dargestellt
-
-## Funktion 7: Auflistung der Dateien
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Dateiauflistung aufrufen
-   * Über den Ordner-Button im linken Menü kann die List der Dateien aufgerufen werden
-2. Inhalte der Anzeige: Keine Dateien vorhanden
-   * Wurden keine Dateien hochgeladen, wird hier eine entsprechende Meldung angezeigt
-3. Inhalte der Anzeige: Dateien vorhanden
-   * Wurden Dateien hochgeladen, werden diese hier aufgelistet.
-   * Es wird der Dateiname und das Hochladedatum angezeigt
-   * Über den Download-Button unter "Aktionen" kann die Datei wieder heruntergeladen werden
-
-## Funktion 8: Metadaten bearbeiten
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
+# Observed object view
 
-1. Metadatenseite aufrufen
-   * Über den Dokument-Button im linken Menü kann die Verwaltung der Metadaten aufgerufen werden
-2. Inhalte der Anzeige: Keine Metadaten definierbar
-   * Sind keine möglichen Metadaten definiert wird hier eine entsprechende Meldung angezeigt
-3. Inhalte der Anzeige: Metadaten definierbar
-   * Wurden Metadaten definiert (über Administration / ObjektTypen) werden diese aufgelistet und es steht ein Eingabefeld zur Verfügung
-   * Über den Button "Alle speichern" können die Metadaten abgespeichert werden
-   * Nach dem Speichern wird für jedes mögliche Metadatum ein Eintrag in der Datenbank angelegt
+The observed object view provides access to all information about a monitored device. It also provides the information needed to configure external data access.
 
-## Funktion 9: Metadaten anzeigen
+## Function 1: Opening the page
 
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
+Prerequisites:
 
-1. Metadatenseite aufrufen
-   * Über den Dokument-Button im linken Menü kann die Verwaltung der Metadaten aufgerufen werden
-2. Metadaten anzeigen
-   * Daten werden in den entsprechenden Eingabefeldern angezeigt
-   * Metadaten können bearbeitet werden
-   * Die veränderten Metadaten können über den Button "Alle speichern" gespeichert werden
-
-## Funktion 10: Einstellungen anzeigen
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Einstellungsseite aufrufen
-   * Über den Einstellungs-Button im linken Menü kann die Verwaltung der Einstellungen aufgerufen werden
-2. Anzeige der möglichen Einstellungen
-   * Es wird eine Checkbox angezeigt, mit der man die manuelle Datenerfassung aktivieren kann
-
-## Funktion 11: Einstellungen bearbeiten
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Einstellungsseite aufrufen
-   * Über den Einstellungs-Button im linken Menü kann die Verwaltung der Einstellungen aufgerufen werden
-2. Aktivierte manuelle Datenerfassung
-   * Wurde die Datenerfassung aktiviert wird der Haken in der Einstellung beim Neuladen der Seite gesetzt
-   * Hinter dem Beschreibungstext erscheint ein Link der zur Seite für die manuelle Datenerfassung führt
-   * Mit einem Klick in die aktivierte Checkbox wird die manuelle Datenerfassung wieder deaktiviert
-
-
-## Funktion 12: Datensynchronisation hinzufügen (ohne masterURL)
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
+* The backend and frontend are available
+* An observed object has been created
 
-1. Datensynchronisation aufrufen
-   * Über den Cloud-Button im linken Menü kann die Verwaltung der Datensynchronisation aufgerufen werden
-   * Unter der Tabelle befindet sich ein Add Button
-2. Anzeige der Datensynchronisation: Hinzufügen einer Synchronisationseinstellung ohne konfigurierte masterURL
-   * Es werden Eingabefelder für die URL zur entfernten Instanz, Eingabe eines Zugriffsschlüssels, Aktivierung der Verschlüsselung und Aktivierung der Synchronisation angezeigt
-   * Die Auswahl des Remote-Objekts ist erst nach Eingabe einer gültigen URL einer anderen Instanz möglich
-   * Die Auswahlmöglichkeiten des Remote-Objekts listet die auf der anderen Instanz vorhandenen Objekte auf
-   * Über den Speichern-Button kann die Synchronisationseinstellung abgespeichert werden
-
-## Funktion 13: Datensynchronisation hinzufügen (mit masterURL)
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Es ist in der tbl_systemconfiguration im Eintrag masterURL eine erreichbare URL angegeben (z.B. http://epigraf.ad.fh-bielefeld.de:8080/SmartMonitoringBackendTest/)
-
-1. Datensynchronisation aufrufen
-   * Über den Cloud-Button im linken Menü kann die Verwaltung der Datensynchronisation aufgerufen werden
-   * Unter der Tabelle befindet sich ein Add Button
-2. Anzeige der Datensynchronisation: Hinzufügen einer Synchronisationseinstellung mit konfigurierter masterURL
-   * Es werden Eingabefelder für die URL zur entfernten Instanz, Eingabe eines Zugriffsschlüssels, Aktivierung der Verschlüsselung und Aktivierung der Synchronisation angezeigt
-   * Das Eingabefeld für die URL der entfernten Instanz ist mit der URL der Master-Instanz vorbelegt
-   * Die Auswahl des Remote-Objekts ist direkt möglich
-   * Die Auswahlmöglichkeiten des Remote-Objekts listet die auf der Master-Instanz vorhandenen Objekte auf
-   * Über den Speichern-Button kann die Synchronisationseinstellung abgespeichert werden
-
-## Funktion 14: Datensynchronisation anzeigen
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Datensynchronisation aufrufen
-   * Über den Cloud-Button im linken Menü kann die Verwaltung der Datensynchronisation aufgerufen werden
-2. Anzeige der Datensynchronisation: Keine Synchronisationseinstellungen vorhanden
-   * Es wird eine leere Tabelle mit einem entsprechenden Hinweistext angezeigt
-3. Anzeige der Datensynchronisation: Vorhandene Synchronisations-Einstellungen
-   * In der Tabelle erscheinen alle angelegten Synchronisationseinstellungen
-
-## Funktion 15: Datensynchronisation ändern
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Datensynchronisation aufrufen
-   * Über den Cloud-Button im linken Menü kann die Verwaltung der Datensynchronisation aufgerufen werden
-2. Anzeige der Datensynchronisation: Vorhandene Synchronisations-Einstellungen
-   * In der Tabelle erscheinen alle angelegten Synchronisationseinstellungen
-   * Über den Bearbeiten-Button können die Einstellungen verändert und abgespeichert werden
-
-## Funktion 16: Datensynchronisation manuell starten
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-
-1. Datensynchronisation aufrufen
-   * Über den Cloud-Button im linken Menü kann die Verwaltung der Datensynchronisation aufgerufen werden
-2. Datensynchronisation starten
-   * In der Tabelle erscheinen alle angelegten Synchronisationseinstellungen
-   * Über den Start-Button wird die Datensynchronisation manuell gestartet
-
-## Funktion 17: Übersichtsseite mit Dateien
-
-Vorbedingungen:
-* Funktionen 1 + 2 arbeitet korrekt
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-2. Inhalte der Übersicht
-   * Es wird die Anzahl der bisher hochgeladenen Dateien angezeigt.
-   * Wenn Dateien der Typen Hellkennlinien oder Dunkelkennlinien hochgeladen wurden, wird die Anzahl dieser ebenfalls angezeigt.
-   * Auf der Übersichtsseite befindet sich ein Button zum Upload-Formular für Dateien
-   * Beim Klick auf den Upload-Button wird man zur Upload-Seite weitergeleitet, das Objekt von dem man gekommen ist, ist vorausgewählt
-
-## Funktion 18: Übersichtsseite ohne das Daten erfasst werden können
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Das Objekt kann keine Daten erfassen
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-2. Inhalte der Übersicht
-   * Es wird angezeigt, dass zu diesem Objekt keine Daten erfasst werden können.
-
-## Funktion 19: Übersichtsseite ohne das Daten erfasst wurden
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Das Objekt kann Daten erfassen
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-2. Inhalte der Übersicht
-   * Es wird angezeigt, dass bisher 0 Datensätze erfasst wurden
-
-## Funktion 20: Übersichtsseite mit erfassten Daten
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Das Objekt kann Daten erfassen und es wurden Daten erfasst
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-2. Inhalte der Übersicht
-   * Es wird angezeigt, dass bisher N Datensätze erfasst wurden
-   * Es wird ein Button angezeigt, der beim Klick die Datenvisualisierungsseite aufruft. Dort ist dann das Gerät vorselektiert.
-
-## Funktion 21: Button für die manuelle Datenerfassung
-
-Vorbedingungen:
-* Funktion 1 arbeitet korrekt
-* Die manuelle Datenerfassung wurde in den Einstellungen des Objekts aktiviert
-
-Vorgehen:
-1. Übersicht aufrufen
-   * Die Übersicht wird geladen, wenn die Seite geladen wird
-2. Inhalte der Übersicht
-   * Es wird ein Button angezeigt, dessen Klick zur Datenerfassungsseite weiterleitet
+Procedure:
+
+1. Open the page
+   * Navigate through "Object" > "List", then select one of the displayed objects
+   * The object's overview page is displayed
+
+## Function 2: Overview page without files
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+   * The overview can be opened at any time using the Home icon in the left-hand menu
+2. Overview content
+   * The number of previously uploaded files is shown as 0
+   * The overview page contains a button for the file upload form
+   * Selecting the "upload" button takes you to the upload page with the previously selected object already chosen
+
+## Function 3: Displaying child objects
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the child overview
+   * The child overview can be opened at any time using the Child Objects button in the left-hand menu
+2. Child overview content: no child devices
+   * If the installation or device has no subordinate installations or devices, a corresponding message is displayed
+3. Child overview content: child devices available
+   * Any subordinate installations or devices belonging to the installation or device are listed
+   * Selecting the child's name opens its overview page
+
+## Function 4: Displaying collectable data
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the display
+   * The collectable data display can be opened at any time using the Database button in the left-hand menu
+2. Display content: the device collects no data
+   * If the device collects no data, a corresponding message is displayed
+3. Display content: the device collects data
+   * The measurement name, description and base unit are displayed (if available)
+   * Hovering over the measurement name displays the description of the measured value type
+
+## Function 5: Linking data
+
+Prerequisites:
+
+* Function 1 works correctly
+* A further object with data records exists
+
+Procedure:
+
+1. Open the linked-data display
+   * The linked data display can be opened using the Link button in the left-hand menu
+2. Display content
+   * A selection field allows the object from whose data a record should be linked to be selected; all objects configured for data collection are listed
+   * A field is available for searching for a data record
+     * Double-clicking the field in Firefox displays the list of data records
+     * Entering text in the field displays matching data records
+   * When a data record is selected, its values are displayed below the field
+   * Changing the selection updates the display below the field
+   * If no selection is made, nothing is displayed
+   * Changing the linked object updates the available records in the data record field
+   * The Save button saves the link in the database
+
+## Function 6: Display linked data
+
+Prerequisites:
+
+* Function 1 works correctly
+* A further object with data records exists
+
+Procedure:
+
+1. Open the linked-data display
+   * The linked data display can be opened using the Link button in the left-hand menu
+2. Link available
+   * After reloading the page following a saved link, the linked record's data is displayed directly when the linked-data page is opened
+
+## Function 7: Listing files
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the file list
+   * The file list can be opened using the Folder button in the left-hand menu
+2. Display content: no files available
+   * If no files have been uploaded, a corresponding message is displayed
+3. Display content: files available
+   * If files have been uploaded, they are listed here
+   * The file name and upload date are displayed
+   * The file can be downloaded using the Download button under "Actions"
+
+## Function 8: Editing metadata
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the metadata page
+   * Metadata management can be opened using the Document button in the left-hand menu
+2. Display content: no metadata can be defined
+   * If no possible metadata has been defined, a corresponding message is displayed
+3. Display content: metadata can be defined
+   * Metadata defined in "Administration" > "Object Types" is listed and an input field is provided
+   * Metadata can be saved using the "Save all" button
+   * After saving, an entry is created in the database for each possible metadata item
+
+## Function 9: Displaying metadata
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the metadata page
+   * Metadata management can be opened using the Document button in the left-hand menu
+2. Display metadata
+   * Data is shown in the corresponding input fields
+   * Metadata can be edited
+   * Changes can be saved using the "Save all" button
+
+## Function 10: Displaying settings
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the settings page
+   * Settings management can be opened using the Settings button in the left-hand menu
+2. Display available settings
+   * A checkbox is displayed for enabling manual data collection
+
+## Function 11: Editing settings
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open the settings page
+   * Settings management can be opened using the Settings button in the left-hand menu
+2. Manual data collection enabled
+   * When data collection is enabled, the checkbox remains selected after the page is reloaded
+   * A link to the manual data collection page appears after the description text
+   * Selecting the enabled checkbox disables manual data collection again
+
+## Function 12: Adding data synchronisation without a master URL
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open data synchronisation
+   * Data synchronisation management can be opened using the Cloud button in the left-hand menu
+   * The Add button is located below the table
+2. Synchronisation display: add synchronisation settings without a configured master URL
+   * Fields are displayed for the remote instance URL, access key, encryption and synchronisation activation
+   * The remote object can only be selected after a valid URL for another instance has been entered
+   * The remote object options list the objects available on the other instance
+   * The synchronisation settings can be saved using the Save button
+
+## Function 13: Adding data synchronisation with a master URL
+
+Prerequisites:
+
+* Function 1 works correctly
+* The `masterURL` entry in `tbl_systemconfiguration` contains an accessible URL, for example `http://your_domain.de/SmartData/...`
+
+Procedure:
+
+1. Open data synchronisation
+   * Data synchronisation management can be opened using the Cloud button in the left-hand menu
+   * The Add button is located below the table
+2. Synchronisation display: add synchronisation settings with a configured master URL
+   * Fields are displayed for the remote instance URL, access key, encryption and synchronisation activation
+   * The remote instance URL field is pre-populated with the master instance URL
+   * The remote object can be selected immediately
+   * The remote object options list the objects available on the master instance
+   * The synchronisation settings can be saved using the Save button
+
+## Function 14: Displaying data synchronisation
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open data synchronisation
+   * Data synchronisation management can be opened using the Cloud button in the left-hand menu
+2. Synchronisation display: no synchronisation settings available
+   * An empty table with a corresponding notice is displayed
+3. Synchronisation display: synchronisation settings available
+   * All created synchronisation settings appear in the table
+
+## Function 15: Changing data synchronisation
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open data synchronisation
+   * Data synchronisation management can be opened using the Cloud button in the left-hand menu
+2. Synchronisation display: synchronisation settings available
+   * All created synchronisation settings appear in the table
+   * The Edit button allows the settings to be changed and saved
+
+## Function 16: Starting data synchronisation manually
+
+Prerequisites:
+
+* Function 1 works correctly
+
+Procedure:
+
+1. Open data synchronisation
+   * Data synchronisation management can be opened using the Cloud button in the left-hand menu
+2. Start synchronisation
+   * All created synchronisation settings appear in the table
+   * The Start button starts synchronisation manually
+
+## Function 17: Overview page with files
+
+Prerequisites:
+
+* Functions 1 and 2 work correctly
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+2. Overview content
+   * The number of previously uploaded files is displayed
+   * When light characteristic or dark characteristic files have been uploaded, their numbers are also displayed
+   * The overview page contains a button for the file upload form
+   * Selecting the upload button takes you to the upload page with the previously selected object already chosen
+
+## Function 18: Overview page without data collection capability
+
+Prerequisites:
+
+* Function 1 works correctly
+* The object cannot collect data
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+2. Overview content
+   * A message indicates that data cannot be collected for this object
+
+## Function 19: Overview page without collected data
+
+Prerequisites:
+
+* Function 1 works correctly
+* The object can collect data
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+2. Overview content
+   * A message indicates that 0 data records have been collected
+
+## Function 20: Overview page with collected data
+
+Prerequisites:
+
+* Function 1 works correctly
+* The object can collect data and data has been collected
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+2. Overview content
+   * A message indicates that N data records have been collected
+   * A button is displayed that opens the data visualisation page, with the device preselected
+
+## Function 21: Manual data collection button
+
+Prerequisites:
+
+* Function 1 works correctly
+* Manual data collection is enabled in the object's settings
+
+Procedure:
+
+1. Open the overview
+   * The overview loads when the page is opened
+2. Overview content
+   * A button is displayed that takes you to the data collection page

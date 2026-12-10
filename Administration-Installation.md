@@ -1,57 +1,60 @@
-This guide helps you to setup a SmartMonitoring Step by Step. After following this guide you will have a working SmartMonitoring with default functions enabled and a general purpose design.
+# Installation
 
-This guide uses the default software stack, but you can exchange the used database and REST-API with any TreeQL compatible API. (Some functions may be limited then)
+This guide helps you to set up a SmartMonitoring step by step. After following this guide you will have a working SmartMonitoring with default functions enabled and a general purpose design.
 
-1. Prequsits
-   1. Install Payara Server Version 6 or higher
-   2. Install postgres database Version 11 or higher
-3. Copy the release files contents to the docroot folder
-4. Open https://your-domain.org/SmartMonitoringFrontend
+This guide uses the default software stack, but you can exchange the used database and REST API with any TreeQL compatible API (some functions may be limited then).
+
+1. Prerequisites
+   1. Install Payara Server version 6 or higher
+   2. Install PostgreSQL version 11 or higher
+2. Copy the release files into the `docroot` folder
+3. Open `https://your-domain.org/SmartMonitoringFrontend`
    1. You should see a message that installation is not completed yet
-5. Open https://your-domain.org/SmartMonitoringFrontend/sites/admin/setup.html
-   1. Go trough the steps
+4. Open `https://your-domain.org/SmartMonitoringFrontend/sites/admin/setup.html`
+   1. Go through the steps
 
+---
 
-
+> **Note:** The following section describes an older version and is kept for reference only.
 
 ########################## OLD VERSION BELOW ########################
 
-Installieren Sie SmartMonitoringFrontend mit den folgenden Schritten:
+Install SmartMonitoringFrontend with the following steps
 
-1. Installieren Sie zunächst das Backend, wie im SmartMonitoringBackend-Wiki beschrieben
-2. Laden Sie die aktuelle Version herunter (Repository-Verzeichnis: /versions)
-3. Entpacken Sie die ZIP-Datei und laden Sie die Dateien in ein Verzeichnis im docroot ihres Webservers.
-4. Rufen Sie die URL unter dem Sie die Dateien abgelegt haben über ihren Browser auf. (z.B. http://localhost:8080/SmartMonitoring)
-5. Konfigurieren Sie das SmartMonitoringFrontend
+1. First install the backend as described in the SmartMonitoringBackend wiki
+2. Download the current version (repository directory: `/versions`)
+3. Extract the ZIP file and upload the files to a directory in the `docroot` of your web server
+4. Open the URL where you stored the files in your browser (for example `http://localhost:8080/SmartMonitoring`)
+5. Configure the SmartMonitoringFrontend
 
-## View für die Objektliste
+## View for the object list
 
-Damit die Objektliste immer die Objekte in ihrer hierarchischen Form korrekt anzeigt, wurde ein spezieller View entwickelt.
+To ensure that the object list always displays objects in their hierarchical form correctly, a special view was developed.
 
-```
-CREATE VIEW view_oo_hierarchy as WITH RECURSIVE hierarchy AS (
-    -- Basisschicht: Abfrage der obersten Elternobjekte (d.h. solche, die keine Eltern haben)
-    SELECT 
-        o.*,
+```sql
+CREATE VIEW view_oo_hierarchy AS WITH RECURSIVE hierarchy AS (
+    -- Base layer: select the top-level parent objects (that is, objects without parents)
+    SELECT
+        o.*, 
         o.id AS root_id,
         0 AS depth,
         CAST(lpad(o.id::text, 10, '0') AS VARCHAR) AS path
-    FROM 
+    FROM
         tbl_observedobject o
-    WHERE 
+    WHERE
         o.parent_id IS NULL
-    
+
     UNION ALL
-    
-    -- Rekursive Schicht: Abfrage der Kinderobjekte auf Basis der vorherigen Ergebnismenge
-    SELECT 
+
+    -- Recursive layer: select child objects based on the previous result set
+    SELECT
         o.*,
         h.root_id,
         h.depth + 1 AS depth,
         CONCAT(h.path, '>', lpad(o.id::text, 10, '0')) AS path
-    FROM 
+    FROM
         tbl_observedobject o
-    INNER JOIN 
+    INNER JOIN
         hierarchy h ON o.parent_id = h.id
 )
 
@@ -59,69 +62,62 @@ SELECT * FROM hierarchy
 ORDER BY root_id, path;
 ```
 
-Nicht vergessen, die Berechtigung für den View zu setzen.
+Do not forget to set the permissions for the view
 
 `ALTER VIEW view_oo_hierarchy OWNER TO smartmonitoring_NAME;`
 
+## View for objects without locations
 
+To make the view for objects without locations work, the following script must be executed in the database
 
-## View für nicht lokalisierte Objekte
-
-Damit der View für nicht lokalisierte Objekte funktioniert, muss das nachfolgende Skript in der Datenbank ausgeführt werden:
-
-```
+```sql
 CREATE VIEW view_oo_without_locations AS
 WITH RECURSIVE hierarchy AS (
-    -- Basisschicht: Abfrage der obersten Elternobjekte (d.h. solche, die keine Eltern haben)
-    SELECT 
+    -- Base layer: select the top-level parent objects (that is, objects without parents)
+    SELECT
         o.*,
         o.id AS root_id,
         0 AS depth,
         CAST(LPAD(o.id::text, 10, '0') AS VARCHAR) AS path
-    FROM 
+    FROM
         tbl_observedobject o
-    WHERE 
+    WHERE
         o.parent_id IS NULL
-    
+
     UNION ALL
-    
-    -- Rekursive Schicht: Abfrage der Kinderobjekte auf Basis der vorherigen Ergebnismenge
-    SELECT 
+
+    -- Recursive layer: select child objects based on the previous result set
+    SELECT
         o.*,
         h.root_id,
         h.depth + 1 AS depth,
         CONCAT(h.path, '>', LPAD(o.id::text, 10, '0')) AS path
-    FROM 
+    FROM
         tbl_observedobject o
-    INNER JOIN 
+    INNER JOIN
         hierarchy h ON o.parent_id = h.id
 )
 
 SELECT
     h.*
 FROM hierarchy h
-LEFT JOIN 
+LEFT JOIN
     tbl_location_join_oo ljo ON h.id = ljo.oo_id
-WHERE 
+WHERE
     ljo.oo_id IS NULL
-ORDER BY 
+ORDER BY
     h.root_id, h.path;
 ```
 
-Anschließend muss noch die Berechtigung für den jeweiligen Datenbanknutzer gesetzt werden.
+After that, the permissions for the relevant database user still need to be set.
 
-## Installation für SmartMonitoringFrontend-Gewässerdaten
+## Installation for SmartMonitoringFrontend water data
 
-1. Stellen Sie sicher, dass eine PostgreSQL-Instanz läuft.
-
-2. In einer leeren PostgreSQL Datenbank(Name: smartmonitoring__gewaesser2) das SQL-Script aus diesem Archiv ausführen. 
-
-3. Installieren Sie in Ihrer Domain die Abhängigkeiten gemäß der Anleitungen im Wiki:
-    * SmartData
-    * SmartFile
-    * SmartDataPorter
-
-4. Legen Sie die Ordner SWAC und SWACtemplate aus diesem Archiv
-   in den docroot-Ordner der Domain Ihres Payara-Servers.
-
-5. (Passen Sie die DB und die Datei datamap-config.js entsprechend Ihrer Wünsche der Daten an und laden Sie entsprechende CSVs unter "Upload" hoch.)
+1. Make sure a PostgreSQL instance is running
+2. Execute the SQL script from this archive in an empty PostgreSQL database (name: `smartmonitoring__gewaesser2`)
+3. Install the dependencies for your domain according to the instructions in the wiki:
+   * SmartData
+   * SmartFile
+   * SmartDataPorter
+4. Place the `SWAC` and `SWACtemplate` folders from this archive in the `docroot` folder of the domain of your Payara server
+5. (Adjust the database and the `datamap-config.js` file according to your data and upload the corresponding CSVs under `Upload`)

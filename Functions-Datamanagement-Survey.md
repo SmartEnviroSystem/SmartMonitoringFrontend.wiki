@@ -1,1 +1,3 @@
-Die Seite "Umfrage" stellt eine Oberfläche dar, um Daten von Endnutzern zu sammeln. Dazu wird die Oberfläche mit Fragen und Zuweisungen von Fragen zu Tabellenspalten konfiguriert.
+# Survey
+
+The "Survey" page provides an interface for collecting data from end users. For this purpose, the interface is configured with questions and assignments of questions to table columns.

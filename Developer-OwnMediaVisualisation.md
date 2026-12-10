@@ -1,23 +1,23 @@
-# Eigene Mediendarstellungen
+# Custon media visualisation
 
-Sie können eigene, auf ihren Anwendungsfall angepasste Darstellungen der Mediendateien integrieren.
+You can integrate cutom visualisation ofthe media files that are adapted to you use case.
 
-Hinweis: Diese Darstellung wird derzeit nur in der Kartenansicht verwendet. Sie wird zu einem späteren Zeitpunkt an anderen Stellen integriert, so dass keine Änderungen an anderen Stellen, außer den hier dokumentierten vorgenommen werden müssen.
+Note: This visualisation is currently only used in the map view. It will be integrated in other places at a later point in time, so that no changes need to be made elsewhere, other than those documented here.
 
-## Notwendige Anpassungen im SmartMonitoringFrontend
+## Required modifications in the SmartMonitoringFrontend
 
-1. Kopieren Sie die Datei: sites/media/uploax.html
-2. Benennen Sie die Datei um custom_upload.html
-3. Öffnen Sie die Datei js/object/map.js
-4. Passen Sie den Dateinamen im Eintrag "media_iframelink" an.
+1. Copy the file: sites/media/uploax.html
+2. Rename the file to custom_upload.html
+3. Open the file js/object/map.js
+4. adjust the filename in the "media_iframelink" entry
 
-## Übergebene Parameter beim Aufruf
+## Parameters passed on invocation
 
-Die folgenden Parameter werden in der URL beim Aufruf übergeben:
+The following parameters are passed in the URL on invocation:
 
-| Name             | Beschreibung |
-| ---------------- | ------ |
-| oo_id            | ID des beobachtbaren Objekts, dessen Daten angezeigt werden sollen. |
-| media_collection | Name der konfigurierten Datentabelle, die zum Objekt gehört.        |
+| Name            | Description |
+| --------------- | ------ |
+| oo_id           | ID of the observed object whose data is to be displayed. |
+| data_collection | Name of the configured data table belonging to the object.        |
 
-Beachten Sie, die Parameter werden nur übergeben, wenn sie im Objekt auch tatsächlich konfiguriert sind.
+Note that the parameters are only passed if they are actually configured on the object.

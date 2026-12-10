@@ -1,14 +1,14 @@
-# Objekt-Schema
+# Object schema
 
-Die Funktionalität Objekt-Schema gibt ihnen die Möglichkeit, den Benutzern schematische Darstellungen ihrer Objekte zur Verfügung zu stellen. Aus einer schematischen Darstellung gehen Zusammenhänge der einzelnen Objekte untereinander hervor (z.B. die Organisation einer PV-Anlage mit Anlage > Wechselrichter > String > Modul)
-Die schematische Darstellung kann auch auf einem Hintergrundbild platziert werden.
+The Object Schema functionality gives you the opportunity to provide users with schematic representations of their objects. From a schematic representation, the relationships between the individual objects become clear (for example, the organisation of a PV system with system > inverter > string > module).
+The schematic representation can also be placed on a background image.
 
-## Funktionalität aktivieren / deaktivieren
-### Aktivieren
+## Enable / disable functionality
+### Enable
 
-Legen Sie die Tabelle "schemes" zur Verwaltung der verfügbaren Schemata an:
+Create the table `schemes` to manage the available schemas:
 
-```
+```sql
 CREATE TABLE smartmonitoring.schemes (
 	id bigserial NOT NULL,
 	name varchar NOT NULL,
@@ -16,9 +16,9 @@ CREATE TABLE smartmonitoring.schemes (
 );
 ```
 
-Legen Sie die Tabelle "schemes_visuals" an. Diese enthält alle Visualisierungsoptionen für die Obejekte, die Dargestellt werden sollen.
+Create the table "schemes_visuals". This contains all visualisation options for the objects that are to be displayed.
 
-```
+```sql
 CREATE TABLE smartmonitoring.schemes_visuals (
 	id bigserial NOT NULL,
 	schemes_id bigint NOT NULL,
@@ -50,8 +50,10 @@ CREATE TABLE smartmonitoring.schemes_visuals (
 );
 ```
 
-Öffnen Sie die Tabelle "tbl_navigationroute" und fügen Sie den folgenden Eintrag hinzu:
+Open the `tbl_navigationroute` table and add the following entry:
+> What happens next?
 
-### Deaktivieren
+### Disable
 
-Öffnen Sie die Tabelle "tbl_navigationroute" und deaktivieren Sie den Eintrag ""
+Open the `tbl_navigationroute` table and deactivate the entry "".
+> What happens next?

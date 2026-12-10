@@ -1,37 +1,23 @@
-Die Daten-Erfassen Seite ermöglicht die händische Erfassung von Werten zu einem ObservedObject. Diese Funktion steht nur zur Verfügung, wenn sie für das ObservedObject freigegeben wurde.
+# Data collection
 
-## Funktion 1: Manuelle Datenerfassung für einzelne, symbolische Eingabe (Smiley-Erfasser)
+The data collection page enables manual entry of values for an ObservedObject. This function is only available if it has been enabled for the ObservedObject.
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein Gerät vom Typ "Wohlfühlerfasser" angelegt
-* Bei dem Wohlfühlerfasser-Gerät wurde die Funktion "manuelle Datenerfassung" aktiviert
+## Function 1: Manual data collection for a single symbolic entry (smiley collector)
 
-Vorgehen:
-1. Aufruf des Datenerfassungsdialogs
-   * Über die Anlagen- / Geräte-Seite im linken Menü auf Einstellungen gehen
-   * Dort befindet sich der Linkt zur Seite für die manuelle Datenerfassung
-2. Inhalte des Dialogs:
-   * Es werden die drei Smileys für den Gemütszustand angezeigt
-   * Unter den Smileys wird die aktuelle Systemzeit angezeigt
-   * Mit Klicken auf den Smiley wird der Wert erfasst
-   * Es erscheint eine Meldung, das die nächste Abgabe in x Minuten möglich ist
-   * Nach Ablauf der X Minuten wird man zur Erfassungsseite zurückgeleitet
+Prerequisites:
 
-## Funktion 2: Manuelle Datenerfassung für einzelne, symbolische Eingabe (Smiley-Erfasser) / Touch-Screen
+* The backend and frontend are available
+* A device of type `Wohlfühlerfasser` has been created
+* Manual data collection has been activated for the `Wohlfühlerfasser` device
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein Gerät vom Typ "Wohlfühlerfasser" angelegt
-* Bei dem Wohlfühlerfasser-Gerät wurde die Funktion "manuelle Datenerfassung" aktiviert
+Procedure:
 
-Vorgehen:
-1. Aufruf des Datenerfassungsdialogs
-   * Über die Anlagen- / Geräte-Seite im linken Menü auf Einstellungen gehen
-   * Dort befindet sich der Linkt zur Seite für die manuelle Datenerfassung
-2. Inhalte des Dialogs:
-   * Es werden die drei Smileys für den Gemütszustand angezeigt
-   * Unter den Smileys wird die aktuelle Systemzeit angezeigt
-   * Mit Klicken auf den Smiley wird der Wert erfasst
-   * Es erscheint eine Meldung, das die nächste Abgabe in x Minuten möglich ist
-   * Nach Ablauf der X Minuten wird man zur Erfassungsseite zurückgeleitet
+1. Open the data collection dialogue
+   * Go to Settings via the installation/device page in the left-hand menu
+   * The link to the manual data collection page is located there
+2. Contents of the dialogue:
+   * The three smileys for the mood state are displayed
+   * The current system time is shown beneath the smileys
+   * Clicking a smiley records the value
+   * A message appears stating that the next submission is possible in x minutes
+   * After x minutes have elapsed, you are returned to the data entry page

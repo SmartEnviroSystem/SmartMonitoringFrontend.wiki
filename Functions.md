@@ -17,7 +17,7 @@ Das SmartMonitoringFrontend umfasst die folgenden Funktionen:
 |[[Medien-Upload]]|Upload von Medien| + | | |
 |Upload - Hochladen|Medien-Dateien in der Gallery speichern| + |||
 |Upload - Aufnehmen|Aufnahme von Kamerabildern (Fotos)| + |||
-|[[ObjektTypen]]|Erstellen neuer Templates| + | | |
+|[[Objek types]]|Erstellen neuer Templates| + | | |
 |ObjektTypen-Objekte|Objekte anlegen/bearbeiten| + |||
 |ObjektTypen-Messwertetypen|Messwertetypen anlegen/bearbeiten| + |||
 |[[Tags]]| Einen neuen Tag erstellen | - | | |
@@ -32,7 +32,7 @@ Das SmartMonitoringFrontend umfasst die folgenden Funktionen:
 | Geräte verwalten      | Ein spezifisches Gerät anlegen, ändern oder löschen                     | Fertig |
 | Gerätestatus          | Status der Geräte (Aktiv / Inaktiv, letzte Daten empfangen, ...)        | In Arbeit |
 | Struktur anzeigen     | Organisationsstruktur und Geräte anzeigen                               | Fertig |
-| Strukturschema        | Eine schematische Darstellung der Geräte erzeugen und anzeigen          | In Arbeit |
+| Objektschema        | Eine schematische Darstellung der Geräte erzeugen und anzeigen          | In Arbeit |
 | Gerätekarte           | Positionen der Geräte auf einer Karte darstellen                        | In Arbeit |
 | Messwerte sammeln     | Messwerte in Datentabellen sammeln                                      | Fertig    |
 | Messwerte anzeigen    | Messwerte auf einer Übersichtsseite darstellen                          | Fertig    |
@@ -45,7 +45,7 @@ Das SmartMonitoringFrontend umfasst die folgenden Funktionen:
 
 ### Messgeräte spezifizieren
 
-Smart Monitoring kann schnell für neue Geräte und Sensordatentypen genutzt werden. Dank der SW-Technologie „Templateing“ ist es einfach, neue Geräteklassen zu spezifizieren und das System modular zu nutzen. Aus beliebig definierbaren Typen von Messwerten können einfach und schnell Klassen von Messgeräten erstellt werden.
+SmartMonitoring kann schnell für neue Geräte und Sensordatentypen genutzt werden. Dank der SW-Technologie „Templateing“ ist es einfach, neue Geräteklassen zu spezifizieren und das System modular zu nutzen. Aus beliebig definierbaren Typen von Messwerten können einfach und schnell Klassen von Messgeräten erstellt werden.
 
 Beispielsweise lässt sich aus den Messwertypen Temperatur, Luftfeuchtigkeit und Luftdruck ein kombinierter Sensor zusammenstellen. Die gleichen Messwertypen können in anderen Geräten wiederverwendet werden, so das auch semantische Zusammenhänge erfasst werden.
 

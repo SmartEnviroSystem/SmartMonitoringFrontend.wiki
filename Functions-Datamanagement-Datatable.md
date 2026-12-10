@@ -1,27 +1,27 @@
-Auf der Seite Datenliste werden Daten einer Datenbanktabelle in tabellarischer Form dargestellt. Es werden alle verfügbaren Attribute angezeigt.
+# Data table
 
-## Funktionalitäten
-Die folgenden Funktionalitäten werden durch diese Seite immer bereitgestellt:
+On the data list page, data from a database table is displayed in tabular form. All available attributes are shown.
 
-1. Darstellung der Datensätze inkl. aller verfügbarer Attribute in Tabellenform
-2. Generierung eines Links über den auf die Daten per REST-API zugegriffen werden kann
+## Functionalities
+The following functionalities are always provided by this page:
 
-## Funktionalitäten für spezielle Daten
+1. Display of records, including all available attributes, in table form
+2. Generation of a link via which the data can be accessed using the REST API
 
-### Geodaten
-Werden die anzuzeigenden Daten als Geodaten erkannt stehen folgende Funktionen zusätzlich zur Verfügung:
+## Functionalities for special data
 
-1. Automatische Umwandlung einer geoposition (Spaltentyp: POSTGIS GEOMETRY oder POINT) in die besser lesbaren Spalten "latitude" und "longitude"
-2. Link zur Datenkarte mit Auswahl des Datensatzes, über dessen Link auf die Karte zugegriffen wird
-3. Link zur Anzeige der zum Cluster des Datensatzes gehörenden Datensätze auf der Karte
+### Geodata
+If the data being displayed is recognised as geodata, the following functions are additionally available:
 
-Für Funktionalität 2. und 3. muss in der Administration die Funktionalität "Datenkarte" aktiviert sein.
+1. Automatic conversion of a geoposition (column type: POSTGIS GEOMETRY or POINT) into the more readable columns "latitude" and "longitude"
+2. Link to the data map with selection of the record, via which access to the map is gained
+3. Link to display the records belonging to the cluster of the record on the map
 
-## Zusätzlich aktivierbare Funktionen
+For functionalities 2 and 3, the "Data Map" functionality must be enabled in the Administration.
 
-### Datensatz-Labeling
-In der Tabelle werden Steuerelemente für das Setzen / Entfernen von Labeln zu einem Datensatz angezeigt.
+## Additional optional functions
 
-Diese Funktionalität muss in der Administration aktiviert werden.
+### Record Labelling
+Controls for adding or removing labels to a record are displayed in the table.
 
-
+This functionality must be enabled in the Administration.

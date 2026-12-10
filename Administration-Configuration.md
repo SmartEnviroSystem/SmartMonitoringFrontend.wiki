@@ -1,42 +1,43 @@
-Auf dieser Seite wird eine Überischt über die möglichen Konfigurationseinstellungen des SmartMonitoringFrontends gegeben.
+# Configuration
 
-### Datenquellen einstellen
+This page provides an overview of the possible configuration settings for the SmartMonitoring frontend.
 
-Öffnen Sie die configuration.js im root-Verzeichnis des SmartMonitoringFrontend. Konfigurieren Sie dort die Datenquellen, die Sie unter "datasources" finden. Weitere Informationen zu den Einstellmöglichkeiten finden Sie in der Dokumentation des SWAC-Frameworks.
+### Configure data sources
 
-### Erscheinungsbild anpassen
+Open the `configuration.js` file in the root directory of the SmartMonitoring frontend. Configure the data sources there under "datasources". For further information on the available configuration options, see the SWAC framework documentation.
 
-Im Ordner /content befinden sich alle Logos für das SmartMonitoringFrontend. Tauschen Sie 
-hier die Logos gegen ihre eigenen aus.
+### Customise the appearance
 
-#### Object-Icons
+The `/content folder` contains all the logos for the SmartMonitoringFrontend. Replace the logos here with your own.
 
-Die Icons für Objekttypen, welche in der Objektliste (sites/object/list.html) angezeigt werden, müssen unter /content/object/icons abgelegt werden.
-Der Name des Icons wird in der tbl_observedobject_type in der Spalte "icon" notiert. Hier ist nur der Dateiname anzugeben, ohne Pfad und Dateiendung.
+#### Object icons
 
-### Texte und Sprache anpassen
+The icons for object types displayed in the object list (`sites/object/list.html`) must be stored under `/content/object/icons`.
+The icon name is recorded in the `tbl_observedobject_type` table in the `icon` column. Only the file name should be specified here, without the path or file extension.
 
-Im Ordner /data/languages befinden sich die Sprachdateien. Für jede Sprache eine Datei mit jeweils allen Einträgen. Hier können Sie beliebig Änderungen an den Texten und Bezeichnungen vornehmen, um eine Sprache ihrem Anwendungsfall entsprechend zu erstellen.
+### Customise texts and language
 
-#### Spracheinträge für das Seitenmenü
+The language files are located in the `/data/languages` folder. There is one file for each language, each containing all entries. You can make any changes you like to the texts and labels here in order to create a language suitable for your application.
 
-Die Spracheinträge für das Seitenmenü werden auch über die Sprachdatei übersetzt. Ihre Einträge beginnen mit menu_ und folgen in der Bezeichnung der Seitenbezeichnung.
+#### Language entries for the side menu
 
-### Einfärbungen für Daten anpassen
+The language entries for the side menu are also translated via the language file. Your entries begin with `menu_` and follow the naming convention of the page label.
 
-Die Einfärbungen und Hervorhebungen von Daten mit bestimmten Werten, werden über die /customisations/data/datadesc.js konfiguriert. Die Konfiguration hier wird genutzt für das Einfärben der Kartendarstellung, später für weitere Bereiche.
+### Customise the colouring of data
 
-### Bezeichnungen für die Einheit von Werten anpassen
+The colouring and highlighting of data with certain values are configured via `/customisations/data/datadesc.js`. This configuration is used for colouring the map display and, later, for other areas.
 
-Die Bezeichnung der Einheit von Werten wird in der Datei /customisations/global.css festgelegt.
+### Customise the labels for units of values
 
-Beispiel:
-```
+The label for the unit of values is defined in the /customisations/global.css file.
+
+Example:
+```css
 [swac_attrname="yield"]:after {
     content: " W";
 }
 ```
 
-### Funktionen aktivieren und deaktivieren
+### Enable and disable functions
 
-Einige Funktionen sind optional aktivierbar. Diese können über den Administrationsbereich unter "Funktionen" aktiviert werden. Die verfügbaren Funktionen sind im Wiki jeweils bei der entsprechenden Funktionsbeschreibung zu finden.
+Some functions are optional and can be enabled. These can be activated via the Administration area under "Functions". The available functions are listed in the Wiki under the relevant function description.

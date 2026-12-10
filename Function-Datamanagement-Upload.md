@@ -1,73 +1,82 @@
-## Funktion 1: Aufruf der Hochladen-Seite
+# Data upload
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
+## Function 1: Opening the upload page
 
-Vorgehen:
-1. Anzeigen der Liste
-   * Über "Daten" / "Daten-Upload" wird die Seite aufgerufen
-   * Es werden alle Anlagen und Geräte die angelegt wurden in der Auswahlbox angezeigt
-   * Nach der Auswahl eines Objekts kann über den Button hinter der Auswahlbox zur Übersichtsseite des Objekts gesprungen werden.
+Prerequisites:
 
-Ausnahmen:
-1. Es sind keine Geräte vorhanden
-   * Es erscheint eine entsprechende Hinweismeldung
-2. Es wurde kein Objekt ausgewählt, wenn der Button zum Springen zur Objektseite geklickt wird
-   * Es erscheint eine entsprechende Hinweismeldung
+- The backend and frontend are available
 
-## Funktion 2: Datei Upload: Einfache, nicht importierbare Datei - Auswahl
+Procedure:
 
-Nicht importierbare Dateien sind z.B. die sui-Datein die sich im Projekt SCL_Importer/tests/files befinden.
+1. Displaying the list
+   - Open the page via "Data" > "Data Upload"
+   - All created installations and devices are displayed in the selection box
+   - After selecting an object, use the button next to the selection box to go to the object's overview page
 
-Vorbedingungen:
-* Funktion 1 ist verfügbar
+Exceptions:
 
-Vorgehen:
-1. Upload
-   * Mit Klick auf den blau hinterlegten Link im Drag&Drop-Bereich unter der Auswahlliste kann eine einzelne Datei ausgewählt werden.
-   * Nach der Auswahl wird die Datei zum Server übertragen
-   * Es erscheint ein Status-Eintrag in der Tabelle unter den Drag&Drop-Bereich
-   * Nach erfolgreicher Übertragung wird mit grünen Symbolen angezeigt, das die Datei hochgeladen und gespeichert wurde.
-   * Die Datei wird nach dem Upload auf der Objekt-Seite unter "Dateien" angezeigt
+1. No devices are available
+   - A corresponding notification message is displayed
+2. No object has been selected when the button to open the object page is clicked
+   - A corresponding notification message is displayed
 
-## Funktion 3: Datei Upload: Einfache, nicht importierbare Datei - Drag & Drop
+## Function 2: Uploading a simple, non-importable file — file selection
 
-Nicht importierbare Dateien sind z.B. die sui-Datein die sich im Projekt SCL_Importer/tests/files befinden.
+Prerequisites:
 
-Vorbedingungen:
-* Funktion 1 ist verfügbar
+- Function 1 is available
 
-Vorgehen:
-1. Upload
-   * Es kann eine einfache, nicht importierbare Datei per Drag & Drop auf den Bereich unter dem Auswahlfeld gezogen werden
-   * Anschließend wird die Datei zum Server übertragen
-   * Es erscheint ein Status-Eintrag in der Tabelle unter den Drag&Drop-Bereich
-   * Nach erfolgreicher Übertragung wird mit grünen Symbolen angezeigt, das die Datei hochgeladen und gespeichert wurde.
-   * Die Datei wird nach dem Upload auf der Objekt-Seite unter "Dateien" angezeigt
+Procedure:
 
-## Funktion 4: Datei Upload: Mehrere Dateien
+1. Uploading a file
+   - Click the blue link in the drag-and-drop area below the selection list to select a single file
+   - The file is transferred to the server once selected
+   - A status entry appears in the table below the drag-and-drop area
+   - Green icons indicate that the file has been uploaded and saved successfully
+   - After uploading, the file is shown on the object's page under "Files"
 
-Vorbedingungen:
-* Funktionen 1-3 sind korrekt
+## Function 3: Uploading a simple, non-importable file — drag and drop
 
-Vorgehen:
-1. Upload: Mehrere Dateien
-   * Es können mehrere Dateien auf das Drag&Drop Feld gezogen werden
-   * Anschließend werden die Dateien zum Server übertragen
-   * Es erscheint für jede Datei ein Status-Eintrag in der Tabelle unter den Drag&Drop-Bereich
-   * Nach erfolgreicher Übertragung wird mit grünen Symbolen angezeigt, das die Datei hochgeladen wurde.
-   * Die Dateien werden nach dem Upload auf der Objekt-Seite unter "Dateien" aufgelistet
+Prerequisites:
 
-## Funktion 5: Datei Upload: ZIP-Dateien / GZIP-Dateien mit nicht importierbaren Dateien
+- Function 1 is available
 
-Vorbedingungen:
-* Funktion 1 ist verfügbar
+Procedure:
 
-Vorgehen:
-1. Upload - Einzeldatei in ZIP-Datei
-   * Es kann eine ZIP-Datei die eine einzelne nicht importierbare Datei enthält hochgeladen werden
-   * Anschließend wird die Datei zum Server übertragen
-   * Es erscheint ein Status-Eintrag in der Tabelle unter den Drag&Drop-Bereich
-   * Nach erfolgreicher Übertragung wird mit grünen Symbolen angezeigt, das die Datei hochgeladen und entpackt wurde.
-   * Für die im Archiv enthaltene Datei wird ein Eintrag in der Statustabelle angelegt
-   * Für die im Archiv enthaltene Datei wird angezeigt, das sie abgespeichert wurde, die ZIP-Datei wird nicht gespeichert.
+1. Uploading a file
+   - Drag and drop a simple, non-importable file into the area below the selection box
+   - The file is then transferred to the server
+   - A status entry appears in the table below the drag-and-drop area
+   - Green icons indicate that the file has been uploaded and saved successfully
+   - After uploading, the file is shown on the object's page under "Files"
+
+## Function 4: Uploading multiple files
+
+Prerequisites:
+
+- Functions 1–3 are working correctly
+
+Procedure:
+
+1. Uploading multiple files
+   - Drag and drop multiple files into the drag-and-drop area
+   - The files are then transferred to the server
+   - A status entry appears in the table below the drag-and-drop area for each file
+   - Green icons indicate that each file has been uploaded successfully
+   - After uploading, the files are listed on the object's page under "Files"
+
+## Function 5: Uploading ZIP/GZIP archives containing non-importable files
+
+Prerequisites:
+
+- Function 1 is available
+
+Procedure:
+
+1. Uploading a single file in a ZIP/GZIP archive
+   - Upload a ZIP/GZIP archive containing a single non-importable file
+   - The archive is then transferred to the server
+   - A status entry appears in the table below the drag-and-drop area
+   - Green icons indicate that the archive has been uploaded and extracted successfully
+   - A status entry is created for the file contained in the archive
+   - The status indicates that the contained file has been saved; the ZIP/GZIP archive itself is not saved

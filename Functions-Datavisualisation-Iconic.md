@@ -1,306 +1,309 @@
-## Funktion 1: Auswahlliste der verfügbaren ObservedObjects (1. Ebene)
+# Visualisation
+> Note: F14 needs to be checked again
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurden zwei ObservedObjects auf der Root-Ebene angelegt
+## Function 1: List of available ObservedObjects (level 1)
 
-1. Anzeige der ObservedObjects
-   * Beide ObservedObjects werden angezeigt
-   * Hinter den Objekten befindet sich ein Symbol, mit einem Klick darauf gelangt man zur Übersichtsseite des jeweiligen Objekts
+Prerequisites:
+* The backend and frontend are available
+* Two ObservedObjects have been created at the root level
 
-## Funktion 2: Auswahlliste der verfügbaren ObservedObjects (3. Ebene)
+1. Displaying ObservedObjects
+   * Both ObservedObjects are displayed
+   * An icon appears after each object; clicking it opens that object's overview page
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurden drei ObservedObjects angelegt
+## Function 2: List of available ObservedObjects (level 3)
 
-1. Anzeige der ObservedObjects
-   * Die ObservedObjects werden entsprechend ihrer Ebene eingerückt dargestellt
-   * Hinter den Objekten befindet sich ein Symbol, mit einem Klick darauf gelangt man zur Übersichtsseite des jeweiligen Objekts
+Prerequisites:
+* The backend and frontend are available
+* Three ObservedObjects have been created
 
-## Funktion 3: Anzeige der verfügbaren Datensätze
+1. Displaying ObservedObjects
+   * ObservedObjects are indented according to their level
+   * An icon appears after each object; clicking it opens that object's overview page
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
+## Function 3: Displaying the available datasets
 
-1. Anzeige der ObservedObjects
-   * Vor dem ObservedObject befindet sich ein "plus"-Symbol
-2. Anzeige der Datensatzbereiche
-   * Mit Klick auf das "plus"-Symbol werden:
-      * Die Bereiche der Datensätze mit "Datensatz y bis x" unter dem ObservedObject aufgelistet
-      * Maximal 10 Datensatzbereiche aufgeführt die jeweils 10% der Daten repräsentieren
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
 
-## Funktion 4: Auswählbarkeit der verfügbaren Datensätze
+1. Displaying ObservedObjects
+   * A "plus" icon appears before the ObservedObject
+2. Displaying dataset ranges
+   * Clicking the "plus" icon:
+      * Lists the dataset ranges beneath the ObservedObject as "Dataset y to x"
+      * Lists up to 10 dataset ranges, each representing 10% of the data
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
-* Funktion 3 funktioniert
+## Function 4: Selecting the available datasets
 
-1. Anzeige der Datensatzbereiche
-   * Vor jedem Datensatzbereich wird eine Checkbox angezeigt
-2. Abrufen der Datensätze
-   * Mit Aktivieren der Checkbox werden:
-      * die Daten des entsprechenden Datensatzbereichs geladen
-      * die Daten in den Diagrammen angezeigt
-      * die Daten zur Tabelle hinzugefügt
-   * Mit Deaktivieren der Checkbox werden:
-      * die Daten des entsprechenden Datensatbereichs aus den Diagramen entfernt
-      * die Daten des entsprechenden Datensatbereichs aus der Tabelle entfernt
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
+* Function 3 works
 
-## Funktion 5: Auswählbarkeit aller verfügbaren Datensätze
+1. Displaying dataset ranges
+   * A checkbox appears before each dataset range
+2. Retrieving datasets
+   * Selecting a checkbox:
+      * Loads the data for the corresponding dataset range
+      * Displays the data in the charts
+      * Adds the data to the table
+   * Clearing a checkbox:
+      * Removes the data for the corresponding dataset range from the charts
+      * Removes the data for the corresponding dataset range from the table
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
-* Funktion 3 und 4 funktionieren
+## Function 5: Selecting all available datasets
 
-1. Abrufen der Datensätze
-   * Mit Aktivieren der Checkbox vor einem ObservedObject werden:
-      * alle Checkboxen der dazugehörigen Datensatbereiche aktiviert
-      * die Daten des ObservedObjects geladen
-      * die Daten in den Diagrammen angezeigt
-      * die Daten zur Tabelle hinzugefügt
-   * Mit Deaktivieren der Checkbox vor dem ObservedObject werden:
-      * alle Checkboxen der dazugehörigen Datensatzbereiche deaktiviert
-      * die Daten aus den Diagramen entfernt
-      * die Daten aus der Tabelle entfernt
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
+* Functions 3 and 4 work
 
-Ausnahmen:
-1. Das ObservedObject ist nicht zum Datenerfassen konfiguriert
-   * Die Selectbox ist ausgegraut
-   * Bei Mouseover der Selectbox wird die Meldung "Dieses Objekt sammelt keine Daten" angezeigt
-2. Das ObservedObject kann Daten sammeln, es sind aber noch keine Verfügbar
-   * Die Selectbox ist ausgegraut
-   * Bei Mouseover der Selectbox wird die Meldung "Keine Daten vorhanden" angezeigt
+1. Retrieving datasets
+   * Selecting the checkbox before an ObservedObject:
+      * Selects all checkboxes for its dataset ranges
+      * Loads the ObservedObject's data
+      * Displays the data in the charts
+      * Adds the data to the table
+   * Clearing the checkbox before the ObservedObject:
+      * Clears all checkboxes for its dataset ranges
+      * Removes the data from the charts
+      * Removes the data from the table
 
-## Funktion 6: Anzeige Einstellungen
+Exceptions:
+1. The ObservedObject is not configured to collect data
+   * The selection box is greyed out
+   * Hovering over the selection box displays the message "This object does not collect data"
+2. The ObservedObject can collect data, but none is available yet
+   * The selection box is greyed out
+   * Hovering over the selection box displays the message "No data available"
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
+## Function 6: Display settings
 
-1. Anzeige
-   * Es wird ein Bereich "Anzeige" angezeigt
-   * Es gibt einen Button "Neue Anzeigeeinstellungen"
-   * In dem Bereich gibt es ein Auswahlfeld für bereits gespeicherte Anzeigeeinstellungen, die zu dem aktuell ausgewählten ObservedObjekt passen
-   * Das Auswahlfeld bietet den Standardeintrag "Automatisch"
-   * Wird eine Anzeigeeinstellung ausgewählt:
-     * wird dieser auf die geladenen Daten angewendet
-     * erscheint ein Button unter der Auswahl "Anzeigeeinstellungen bearbeiten"
-   * Wird der Standardeintrag "Automatisch" ausgewählt:
-     * werden die bisher angewendeten Anzeigeeinstellungen auf die Daten entfernt
-     * Verschwindet der Button "Anzeigeeinstellungen bearbeiten"
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
 
-Ausnahmen:
-1. Es gibt keine passenden Anzeigeeinstellungen
-   * Die Auswahlbox für die Anzeigeeinstellungen wird ausgegraut
-2. Es wurde kein ObservedObject ausgewählt
-   * Die Auswahlbox für die Anzeigeeinstellungen wird ausgegraut
-   * Der Button "Neue Anzeigeeinstellungen" wird ausgegraut
+1. Display
+   * A "Display" section is shown
+   * A "New display settings" button is available
+   * The section contains a drop-down list of saved display settings that match the currently selected ObservedObject
+   * The drop-down list has the default option "Automatic"
+   * When a display setting is selected:
+     * It is applied to the loaded data
+     * An "Edit display settings" button appears beneath the list
+   * When the default option "Automatic" is selected:
+     * The previously applied display settings are removed from the data
+     * The "Edit display settings" button disappears
 
-## Funktion 7: Neue Anzeigeeinstellungen anlegen
+Exceptions:
+1. No matching display settings exist
+   * The display settings drop-down list is greyed out
+2. No ObservedObject is selected
+   * The display settings drop-down list is greyed out
+   * The "New display settings" button is greyed out
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
+## Function 7: Creating display settings
 
-1. Klick auf den Button "Neue Anzeigeeinstellungen" ohne Vorauswahl eines Filters
-   * Der Anzeigeeinstellungen-Dialog wird geöffnet und bietet diverse Einstellmöglichkeien (Siehe Funktion "Dialog Anzeigeeinstellungen")
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
 
-## Funktion 8: Anzeigeeinstellungen bearbeiten
+1. Click the "New display settings" button without first selecting a filter
+   * The display settings dialogue opens and offers various configuration options (see Function "Display settings dialogue")
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
-* Es wurde ein ObservedObject selektiert
-* Es gibt bereits eine Anzeigeeinstellunge für das ObservedObject
+## Function 8: Editing display settings
 
-1. Klick auf den Button "Anzeigeeinstellungen bearbeiten"
-   * Der Dialog Anzeigeeinstellungen wird geöffnet und bietet diverse Einstellmöglichkeien (Siehe Funktion "Dialog Anzeigeeinstellungen")
-   * Die Einstellmöglichkeiten sind vorselektiert aus der zuvor ausgewählten Anzeigeeinstellung
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
+* An ObservedObject has been selected
+* Display settings already exist for the ObservedObject
 
-## Funktion 9: Anzeigeeinstellung kopieren
+1. Click the "Edit display settings" button
+   * The display settings dialogue opens and offers various configuration options (see Function "Display settings dialogue")
+   * The options from the previously selected display setting are pre-selected
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
-* Es wurde ein ObservedObject selektiert
-* Es gibt bereits einen Filter für das ObservedObject
+## Function 9: Copying display settings
 
-1. Klick auf den Button "Anzeigeeinstellungen bearbeiten"
-   * Der Dialog Anzeigeeinstellungen wird geöffnet und bietet diverse Einstellmöglichkeien (Siehe Funktion "Dialog Anzeigeeinstellungen")
-   * Die Einstellmöglichkeiten sind vorselektiert aus dem zuvor ausgewählten Anzeigeeinstellungen
-   * Nach Ändern des Namens der Anzeigeeinstellung wird dieser als neue Anzeigeeinstellung abgespeichert
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
+* An ObservedObject has been selected
+* A filter already exists for the ObservedObject
 
-## Funktion 10: Dialog Anzeigeeinstellungen
+1. Click the "Edit display settings" button
+   * The display settings dialogue opens and offers various configuration options (see Function "Display settings dialogue")
+   * The options from the previously selected display settings are pre-selected
+   * Changing the name of the display setting and saving it creates a new display setting
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein ObservedObject angelegt und Daten dazu erfasst
-* Es wurde ein ObservedObject selektiert
-* Es wurde auf "Neue Anzeigeeinstellungen" geklickt oder eine bisher existierende Anzeigeeinstellung geladen
+## Function 10: Display settings dialogue
 
-1. Name des Filters
-   * Der Name der Anzeigeeinstellungen wird angezeigt (ein Ändern des Namens erzeugt beim Speichern eine neue Anzeigeeinstellung)
-2. Achsen Bestimmung
-   * Es kann festgelegt werden, welche Werte auf der x-Achse angezeigt werden sollen
-   * Es kann festgelegt werden, welche Werte auf der y-Achse angezeigt werden sollen
-   * Hat das ObservedObject einen Messwert "ts" wird:
-     * "ts" automatisch auf die x-Achse gelegt
-     * der erste Messwert der auf ts folgt auf die y-Achse gelegt
-   * Hat das ObservedObject keinen Messwert "ts" wird:
-     * der erste Messwert auf die x-Achse gelegt
-     * der zweite Messwert auf die y-Achse gelegt
-   * Es gibt die Option "Werte auf der y-Achse addieren"
-     * Ist die Option aktiviert, wird die Anzahl der Messwerte mit gleichem y-Wert addiert dargestellt
-3. Filter
-  * Es können Filter zur Einschränkung der angezeigten Daten angelegt werden
-  * Es können beliebig viele Filter kombiniert werden
-  * Mit Klick auf "Neuer Filter" wird ein neuer Filter angelegt
-  * Im ersten Auswahlfeld kann der Messwert ausgewählt werden
-  * Es werden <,> und = als Filterarten angeboten
-  * Nach der Auswahl des < oder > Filters werden alle Möglichen Werte in einem neuen Auswahlfeld angezeigt
-  * Nach der Auswahl des = Filters werden alle Möglichen Werte in einem neuen Auswahlbereich angezeigt
-  * Der = Filter erlaubt die Auswahl von mehreren Werten und die Auswahl von allen Werten
-4. Gruppierung
-  * Es kann ein Messwert als Gruppierungsmesswert ausgewählt werden.
-  * Wird ein Gruppierungswert ausgewählt, können die zu bilden Gruppen angelegt werden
-  * Alle Datensätze des Wertes auf der x-Achse werden mit den Gruppierungswert in Blöcke aufgeteilt und die Blöcke werden nebeneinander darsgestellt.
+Prerequisites:
+* The backend and frontend are available
+* An ObservedObject has been created and data has been recorded for it
+* An ObservedObject has been selected
+* "New display settings" has been clicked, or an existing display setting has been loaded
 
-Beispiel:
-- x-Achse hat den Wert co2, y-Achse hat den Wert co2 (Summiert) ausgewählt, als Gruppenwert wird "Monat" ausgewählt. Als Gruppen wurden die Monate Januar, Februar, März angelegt. Im Diagramm werden die co2 Werte pro Monat angezeigt.
+1. Filter name
+   * The name of the display settings is shown (changing the name creates a new display setting when saved)
+2. Axis configuration
+   * The values to display on the x-axis can be specified
+   * The values to display on the y-axis can be specified
+   * If the ObservedObject has a `ts` measurement:
+     * `ts` is automatically assigned to the x-axis
+     * The first measurement after `ts` is assigned to the y-axis
+   * If the ObservedObject has no `ts` measurement:
+     * The first measurement is assigned to the x-axis
+     * The second measurement is assigned to the y-axis
+   * The "Add values on the y-axis" option is available
+     * When enabled, the number of measurements with the same y-value is shown as a total
+3. Filters
+  * Filters can be created to restrict the displayed data
+  * Any number of filters can be combined
+  * Clicking "New filter" creates a filter
+  * The measurement can be selected in the first drop-down list
+  * The filter operators `<`, `>` and `=` are available
+  * After selecting the `<` or `>` operator, all possible values are shown in a new drop-down list
+  * After selecting the `=` operator, all possible values are shown in a new selection area
+  * The `=` filter allows multiple values or all values to be selected
+4. Grouping
+  * A measurement can be selected as the grouping measurement
+  * After selecting a grouping value, groups can be created
+  * All records for the x-axis value are divided into blocks by the grouping value, and the blocks are displayed side by side
 
-## Funktion 11: Automatische Auswahl passender Anzeigeeinstellungen
+Example:
+* The x-axis is set to `co2`, the y-axis to `co2` (summed), and "Month" is selected as the grouping value. The months January, February and March are created as groups. The chart displays the `co2` values for each month
 
-Vorbedingungen:
-* Funktion 10 ist funktionsfähig
-* Es wurden zwei Geräte erstellt von Typen die keine gemeinsamen Anzeigetemplates verwenden können
+## Function 11: Automatically selecting matching display settings
 
-Vorgehen:
-1. Es wird ein ObservedObject ausgewählt, zu dem bereits Anzeigeeinstellungen gespeichert wurden.
-   * Die Anzeigeeinstellungen werden in der Auswahlliste angezeigt
-2. Das ObservedObject wird abgewählt
-   * Die Auswahlliste wird geleert
-3. Es wurden zwei ObservedObjects gewählt, eines wird deaktiviert
-   * Die Auswahlliste wird aktualisiert für das noch aktivierte ObservedObject
+Prerequisites:
+* Function 10 works
+* Two devices have been created with types that cannot use shared display templates
 
-Ausnahmen:
-1. Es werden zwei ObservedObjects in der Auswahl aktiviert, die keine gemeinsamen Anzeigedarstellungen haben
-   * Die Auswahlmöglichkeit unter "Anzeigeeinstellungen" wird geleert
+Procedure:
+1. Select an ObservedObject for which display settings have already been saved
+   * The display settings appear in the drop-down list
+2. Deselect the ObservedObject
+   * The drop-down list is cleared
+3. Select two ObservedObjects, then deselect one
+   * The drop-down list is updated for the remaining selected ObservedObject
 
-## Funktion 12: Berechnete Anzeige
+Exceptions:
+1. Two ObservedObjects are selected that do not have any shared display settings
+   * The options under `Display settings` are cleared
 
-Vorbedingungen:
-* Funktion 10 ist funktionsfähig
-* Es wurde ein beliebiges Gerät (z.B. Temperatursensor) angelegt und Daten dazu erfasst
+## Function 12: Calculated display
 
-Vorgehen:
-1. In den Anzeigeeinstellungen wird ein neues "Berechnete Anzeige" angelegt
-   * Die Berechnete Anzeige kann einen "Messwert"-Namen bekommen
-   * Die Berechnete Anzeige nimmt einen Funktionskörper für eine Berechnung auf
-   * In dem Funktionskörper können die Messwertnamen anderer Messwerte (auch berechneter) angegeben werden
-   * Der Funktionskörper wird automatisch ausgewertet (alles was Javascript kann)
-   * Sicherheit: DOM-Manipulationen, HTTP-Requests werden ausgefiltert
-2. Wichtige Berechnungsvariante: Multiplikation
-   * Zwei Messwerte eines Datensatzes werden multipliziert (z.B. u*i bei den Kennlinien zur Erzeugung des p Werts)
-3. Wichtige Berechnungsvariante: 
-   * Extraktion von Datumsteilen: Aus einem Zeitstempel können Jahr, Monat, Tag herausgelesen werden
+Prerequisites:
+* Function 10 works
+* A device (for example, a temperature sensor) has been created and data has been recorded for it
 
-Ausnahmen:
-1. Es wurde der Name eines Messwerts angegeben, der nicht exisitert
-   * Es erscheint beim Speichern eine entsprechende Fehlermeldung
+Procedure:
+1. Create a new "Calculated display" in the display settings
+   * The calculated display can be given a measurement name
+   * The calculated display contains a function body for a calculation
+   * The function body can refer to the names of other measurements, including calculated measurements
+   * The function body is evaluated automatically (anything JavaScript can do)
+   * Security: DOM manipulation and HTTP requests are filtered out
+2. Important calculation type: multiplication
+   * Two measurements in a record are multiplied (for example, `u*i` to calculate the `p` value for characteristic curves)
+3. Important calculation type: date-part extraction
+   * Extraction of date components: The year, month and day can be extracted from a timestamp
 
-## Funktion 13: Visualisierung von Luft-Temperatur, -Druck und -Feuchtigkeit
+Exceptions:
+1. A measurement name that does not exist has been entered
+   * An appropriate error message appears when saving
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde das Datentemplate "BME280" installiert
-* Es wurde ein Gerät vom Typ "BME280" angelegt
-* Es wurden Daten im Gerät angelegt (z.B. mit dem Sensor-Simulator)
+## Function 13: Visualising air temperature, pressure and humidity
 
-Vorgehen:
-1. Es werden Daten des BME280 zur Visualisierung gewählt
-  * Die Standard-Anzeigeeinstellungen für den BME280 werden aktiviert
-  * Standard-Anzeigeeinstellungen:
-    * Luft-temperatur, -durck und -feuchtigkeit werden auf der x-achse angezeigt
-    * Die drei Werte werden so skaliert, das man zu jedem der Werte den Kurvenverlauf sehen kann
-    * Luftdruck hat üblicherweise die höchsten Werte (um die 1000) Die Skala dafür wird rechts angezeigt, auf der linken Seite die Skala für Temperatur und Feuchtigkeit (Werte bis 100)
+Prerequisites:
+* The backend and frontend are available
+* The `BME280` data template has been installed
+* A device of type `BME280` has been created
+* Data has been added to the device (for example, using the sensor simulator)
 
-## Funktion 14: Visualisierung der Daten des Wohlfühlerfassers
+Procedure:
+1. Select BME280 data for visualisation
+  * The default display settings for the BME280 are activated
+  * Default display settings:
+    * Air temperature, pressure and humidity are displayed on the y-axis
+    * The three values are scaled so that the curve for each value can be seen
+    * Air pressure usually has the highest values (around 1,000). Its scale is shown on the right, while the scale for temperature and humidity (values up to 100) is shown on the left
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde das Datentemplate "Wohlfühlerfasser" installiert
-* Es wurde ein Gerät vom Typ "Wohlfühlerfasser" angelegt
-* Bei dem Wohlfühlerfasser-Gerät wurde die Funktion "manuelle Datenerfassung" aktiviert
-* Es wurden einige Datensätze über die manuelle Erfassung erfasst
+## Function 14: Visualising data from the wellbeing recorder
 
-Vorgehen:
-1. Es werden die Daten eines Wohlfühlerfassers zur Visualisierung ausgewählt
-  * Die Standard-Anzeigeeinstellungen für den Wohlfühlerfasser werden aktiviert
-  * Standard-Anzeigeeinstellungen:
-    * Balkendiagramm: x-Achse: ts, y-Achse: state
-    * Liniendiagramm: x-Achse: ts, y-Achse: state
-    * Tortendiagramm: deaktiviert
-  * Anzeigeeinstellung: "Anzahl der Bewertungen"
-    * Tortendiagramm: Es werden drei Blöcke "gut", "neutral", "schlecht" angezeigt mit der Größe jeweils der Anzahl entsprechend.
-    * Balkendiagramm: x-Achse: state, y-Achse: Anzahl der Werte von der x-Achse
-    * Filtern nach ts muss möglich sein
+Prerequisites:
+* The backend and frontend are available
+* The `Wellbeing recorder` / `Wohlfühlerfasser` data template has been installed
+* A device of type `Wellbeing recorder` / `Wohlfühlerfasser` has been created
+* The "manual data entry" feature has been enabled for the wellbeing recorder device
+* Several records have been entered manually
 
-## Funktion 15: Darstellung von Kennliniendaten
+Procedure:
+1. Select `wellbeing recorder` / `Wohlfühlerfasser` data for visualisation
+  * The default display settings for the `wellbeing recorder` / `Wohlfühlerfasser` are activated
+  * Default display settings:
+    * Bar chart: x-axis: `ts`, y-axis: `state`
+    * Line chart: x-axis: `ts`, y-axis: `state`
+    * Pie chart: disabled
+  * Display setting: "Number of ratings"
+    * Pie chart: disabled
+    * Bar chart: x-axis: `state`, y-axis: count of the x-axis values
+    * Filtering by `ts` must be possible
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde ein Gerät von einem beliebigen Kennlienientyp angelegt
-* Es wurde eine Kennlienie hochgeladen
+## Function 15: Displaying characteristic curve data
 
-Vorgehen:
-1. Es wird 1 Datensatz des Kennlieniengeräts zur Visualisierung ausgewählt
-   * Die Standard-Anzeigeeinstellungen für Kennlinien werden akvitiert
-   * Standard-Anzeigeeinstellungen:
-     * x-Achse: u
-     * y-Achse: i und p (berechnet aus u*i)
-     * Die beiden Kurven für u/i und u/p werden farblich unterschiedlich dargestellt und Beschriftet
-2. Es wird jeweils 1 Datensatz aus 2 (oder N) unterschiedlichen Kennliniengeräten zur Visualisierung ausgewählt
-   * Die Standard-Anzeigeeinstellungen für Kennlinien werden akvitiert
-   * Standard-Anzeigeeinstellungen:
-     * x-Achse: u
-     * y-Achse: i und p (berechnet aus u*i)
-     * Die beiden Kurven für u/i und u/p (Gerät 1) werden farblich unterschiedlich dargestellt und beschriftet
-     * Die beiden Kurven für u/i und u/p (Gerät 2) werden farblich unterschiedlich dargestellt und beschriftet
+Prerequisites:
+* The backend and frontend are available
+* A device of any characteristic curve type has been created
+* A characteristic curve has been uploaded
 
-Ausnahmen:
-1. Es werden zwei Geräte ausgewählt, die nicht mit denselben Anzeige-Einstellungen visualisiert werden können
-   * Eine entsprehende Fehlermeldung wird angezeigt 
+Procedure:
+1. Select one record from the characteristic curve device for visualisation
+   * The default display settings for characteristic curves are activated
+   * Default display settings:
+     * x-axis: `u`
+     * y-axis: `i` and `p` (calculated from `u*i`)
+     * The `u/i` and `u/p` curves are shown in different colours and labelled
+2. Select one record each from two (or more) different characteristic curve devices for visualisation
+   * The default display settings for characteristic curves are activated
+   * Default display settings:
+     * x-axis: `u`
+     * y-axis: `i` and `p` (calculated from `u*i`)
+     * The `u/i` and `u/p` curves for device 1 are shown in different colours and labelled
+     * The `u/i` and `u/p` curves for device 2 are shown in different colours and labelled
 
-## Funktion 16: Visualisierung von Daten der Heizleistung
+Exceptions:
+1. Two devices are selected that cannot be visualised with the same display settings
+   * An appropriate error message is displayed
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde das Datentemplate "Environ" installiert
-* Es wurde ein Gerät vom Typ "Vergleich_24h" angelegt
-* Es wurden einige Datensätze mit dem Wert "heater_wattage_count24h" erfasst
+## Function 16: Visualising heating output data
 
-Vorgehen:
-1. Es werden die Daten des "Vergleich_24h" zur Visualisierung ausgewählt
-  * Die Standard-Anzeigeeinstellungen für den "Vergleich_24h" werden aktiviert
-  * Standard-Anzeigeeinstellungen:
-    * x-Achse: Berechneter Messwert: "Tag" aus Spalte ts
-    * y-Achse: heater_wattage_count24h, Summe der Heizwerte
+Prerequisites:
+* The backend and frontend are available
+* The `Environ` data template has been installed
+* A device of type `Vergleich_24h` has been created
+* Several records with the value `heater_wattage_count24h` have been collected
 
-## Funktion 17: Visualisierung Nachbarschaftsvergleich
+Procedure:
+1. Select `Vergleich_24h` data for visualisation
+  * The default display settings for `Vergleich_24h` are activated
+  * Default display settings:
+    * x-axis: calculated measurement `Day` from the `ts` column
+    * y-axis: `heater_wattage_count24h`, sum of heating values
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurde das Datentemplate "Environ" installiert
-* Es wurde ein Gerät vom Typ "Nachbarschaftsvergleich" angelegt
-* Es wurden einige Datensätze für den Nachbarschaftsvergleich erfasst
+## Function 17: Visualising a neighbourhood comparison
 
-Vorgehen:
-1. Es werden die Daten eines Nachbarschaftsvergleichs zur Visualisierung ausgewählt
-   * CO2-Vergleich-Anzeigeeinstellungen:
-     * x-Achse: Berechneter Messwert "Monat"
-     * y-Achse: co2_kg_...lowest, co2_kg_..._middle, co2_kg_..._heigh, T6613.co2
-     * Gruppiert je Monat ist die Summe aller Messwerte zu Low, Middle, Heigh
+Prerequisites:
+* The backend and frontend are available
+* The `Environ` data template has been installed
+* A device of type `Nachbarschaftsvergleich` has been created
+* Several records have been collected for the neighbourhood comparison
+
+Procedure:
+1. Select neighbourhood comparison data for visualisation
+   * CO2 comparison display settings:
+     * x-axis: calculated measurement "Month"
+     * y-axis: `co2_kg_...lowest`, `co2_kg_..._middle`, `co2_kg_..._heigh`, `T6613.co2`
+     * Values are grouped by month, showing the total for all "Low", "Middle" and "High" measurements

@@ -1,55 +1,68 @@
-Mit der Administrationsseite zur Verwaltung der Objekt-Typen können die durch jeden Nutzer verwendbaren Typen von Objekten (z.B. Anlage, Temperatur-Sensor, PV-Modul, ...) verwaltet werden. Es können die zum Objekt-Type gehörigen erfassbaren Messwerte festgelegt und Einheiten benannt werden. Auch kann festgelegt werden, welche Metadaten zu einem Objekt dieses Typs erfasst werden können.
+# Object types
+> CHECK AGAIN
+The administration page for managing object types allows users to manage the types of objects available to them (e.g. **plant**, temperature sensor, PV module, ...). It allows users to specify the measurable values associated with each object type and name their units. Users can also specify which metadata can be recorded for an object of each type.
 
-## Funktion 1: Messwertyp anlegen
+## Function 1: Create a measurement type
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es sind ggf. Messwerttypen aus einer Template-Installation vorhanden
+Prerequisites:
 
-Vorgehen:
-1. Anlegen eines Messerttyps
-  * Über den "Hinzufügen"-Button öffnet sich ein Dialog
-  * Angaben von Name, Beschreibung, Datentyp und Basiseinheit
-  * Nach dem Speichern wird der Messwertyp in der Datenbank angelegt
-  * Nach dem Speichern wird der Messwerttyp in die Liste der Messwerttypen hinzugefügt
-2. Anzeige der Messwerttypen
-  * Nach dem Laden der Seite werden alle verfügbaren Messwerttypen zur Auswahl angezeigt
-3. Bearbeitung eines Messwerttyps
-  * Name, Beschreibung und Basiseinheit eines Messwerttypes können angepasst werden
+- The backend and frontend are available
+- Measurement types from a template installation may already be available
 
-## Funktion 2: Objekttyp verwalten
+Procedure:
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurden Messwerttypen angelegt
-* Es sind ggf. Objekttypen aus einer Template-Installation vorhanden
+1. Create a measurement type
+  - Clicking the "Add" button opens a dialogue
+  - Enter the name, description, data type and base unit
+  - Saving creates the measurement type in the database
+  - Saving adds the measurement type to the list of measurement types
 
-Vorgehen:
-1. Anlegen eines Objekttyps
-  * Über den "Hinzufügen"-Button öffnet sich ein Dialog
-  * Angaben von Name, Beschreibung
-  * Nach dem Speichern wird der Objekttyp in der Datenbank angelegt
-  * Nach dem Speichern wird der Objekttyp in die Liste der Objekttypen hinzugefügt
-2. Anzeige der Objekttypen
-  * Nach dem Laden der Seite werden alle verfügbaren Objekttypen zur Auswahl angezeigt
-3. Bearbeitung eines Objekttyps
-  * Name und Beschreibung können angepasst werden
+2. Display the measurement types
+  - Once the page has loaded, all available measurement types are displayed for selection
 
+3. Edit a measurement type
+  - Its name, description and base unit can be changed
 
-## Funktion 3: Metadatentyp verwalten
+## Function 2: Manage object types
 
-Vorbedingungen:
-* Backend und Frontend sind verfügbar
-* Es wurden Messwerttypen angelegt
-* Es wurde ein Objekttyp angelegt
+Prerequisites:
 
-Vorgehen:
-1. Anlegen eines Metadatentyps
-  * Über Klick auf den Namen eines Objekttyps den Editor aufrufen
-  * Unter Metadatentyp hinzufügen erscheinen Eingabefelder für Name und Beschreibung
-  * Nach dem Speichern wird der Metadatentyp in der Datenbank angelegt
-  * Nach dem Speichern wird der Metadatentyp in die Liste der Metadatentypen hinzugefügt (nur bei einem Objekt)
-2. Anzeige der Metadatentyp
-  * Nach dem Laden der Seite werden alle verfügbaren Metadatentyp im Objekttyp angezeigt
-3. Bearbeitung eines Objekttyps
-  * Name und Beschreibung können angepasst werden
+- The backend and frontend are available
+- Measurement types have been created
+- Object types from a template installation may already be available
+
+Procedure:
+
+1. Create an object type 
+  - Clicking the "Add" button opens a dialogue
+  - Enter the name and description
+  - Saving creates the object type in the database
+  - Saving adds the object to the list of object types
+
+2. Display the object types
+  - Once the page has loaded, all available object types are displayed for selection
+
+3. Edit an object type
+  - Its name and description can be changed
+
+## Function 3: Manage metadata types
+
+Prerequisites:
+
+- The backend and frontend are available
+- Measurement types have been created
+- An object type has been created
+
+Procedure:
+
+1. Create a metadata type
+  - Selecting an object type's name opens the editor
+  - Under "Add metadata type", input fields for the name and description appear
+  - Saving creates the metadata type in the database
+  - Saving adds the metadata type to the list of metadata types for that object
+
+2. Display the metadata types
+  - Once the page has loaded, all available metadata types are displayed for the object type
+
+3. Edit a metadata type
+  - Its name and description can be changed

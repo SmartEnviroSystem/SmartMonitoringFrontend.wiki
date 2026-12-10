@@ -1,3 +1,5 @@
-Der Datenvergleich erlaubt das Gegenüberstellen von zwei Tabellen auf einer Seite, um Daten vergleichen zu können.
+# Data comparison
 
-Status: Nicht getestet
+Data comparison allows two tables to be displayed side by side on one page so that their data can be compared.
+
+Status: Not tested

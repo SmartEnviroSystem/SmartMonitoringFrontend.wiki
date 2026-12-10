@@ -1,14 +1,16 @@
-Auf dieser Seite wird beschrieben, wie die REST-Schnittstellen des Backends aus dem Frontend heraus angesprochen werden.
+# REST usage
+
+This page describes how to access the backend's REST interfaces from the frontend.
 
 ## High-Level-API
 
-SmartMonitoringFrontent kann das SWAC nutzen und damit die dortigen Komponenten, welche den Datenzugriff bereits realisieren. Wie dieser konfiguriert wird, entnehmen Sie bitte der SWAC Dokumentation.
-Bei der Verwendung von SWAC-Komponenten muss kein Datenzugriff implementiert werden.
+SmartMonitoringFrontent can use SWAC and its components, which already provide data access. For information on how to configure this, please refer to the SWAC documentation.
+When using SWAC components, you do not need to implement data access.
 
 ## Low-Level-API
 
-Für Fälle, in denen der Datenabruf über eine SWAC-Komponente nicht ausreicht, gibt es die Low-Level-API. Seit Version 3.0.0 wird hier auch die Low-Level-API die in SWAC Implementiert ist, genutzt. Schauen Sie für die Nutzung der Low-Level-API daher bitte ebenfalls in die SWAC-Dokumentation.
+For cases where retrieving data through a SWAC component is not sufficient, the Low-Level API is available. Since version 3.0.0, the Low-Level API implemented in SWAC is also used here. For guidance on using the Low-Level API, please refer to the SWAC documentation.
 
 ## fetch-API
 
-Die fetch-API sollte im SmartMonitoringFrontend nicht mehr direkt genutzt werden. Es gibt im derzeitigen Entwicklungsstand noch einige Nutzungen der fetch-API, die nach und nach ersetzt werden.
+The fetch API should no longer be used directly in SmartMonitoringFrontend. At the current stage of development, there are still a few uses of the fetch API, which are being replaced gradually.

@@ -1,3 +1,5 @@
-Mit dem Medieneditor können Bereiche in Medien markiert und diesen Markierungen Label zugewiesen werden.
+# Media editor
 
-Status: Nicht getestet
+With the media editor, regions in media can be marked and labels can be assigned to these markings.
+
+Status: Not tested

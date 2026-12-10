@@ -1,10 +1,12 @@
-Um eine Kopie der Datenbank eines SmartMonitoring für lokale Entwicklungszwecke anzulegen, gehen Sie wie folgt vor:
+# Create a development copy of the database
 
-1. Öffnen Sie das Tool DBeaver
-2. Gehen Sie zur Datenbank, die kopiert werden soll (z.B. smartmonitoring_gewaesser)
-3. Klicken Sie rechts auf den Datenbanknamen und wählen Sie "Werkzeuge / Global Backup"
-4. Legen Sie lokal einen Benutzer an, der den Namen der Datenbank hat (z.B. smartmonitoring_gewaesser)
-5. Legen Sie lokal die neue Datenbank mit demselben Namen an, wie er auf dem Server exisitert (z.B. smartmonitoring_gewaesser) (Datenbankvorlage: template0, Kodierung: UTF8)
-6. Legen Sie das Schema "smartmonitoring" an
-7. Öffnen Sie einen SQL-Editor (Rechtsklick auf das Schema "public" / "SQL-Editor" / "Neues SQL-Skript" 
-8. Führen Sie das SQL Skript CREATE EXTENSION postgis; aus.
+To create a copy of the SmartMonitoring database for local development purposes, proceed as follows:
+
+1. Open the Dbeaver tool
+2. Navigate to the database to be copied (e.g. "smartmonitoring_gewaesser")
+3. Right-click on the database name and select "Tools / Global Backup"
+4. Create a local user that has the name of the database (e.g. "smartmonitoring_gewaesser")
+5. Create the new local database with the same name as it exists on the server (e.g. "smartmonitoring_gewaesser") (database template: "template0", encoding: "UTF8")
+6. Create the "smartmonitoring" schema
+7. Open an SQL editor (right-click on the "public" schema / "SQL editor" / "New SQL script")
+8. Execute the SQL script "CREATE EXTENSION postgis;"

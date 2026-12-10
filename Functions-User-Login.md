@@ -1,45 +1,47 @@
-Die Login-Funkionalität sichert den Zugriff zum SmartMonitoring ab.
-Für die Login-Funktionalität werden folgende Bausteine genutzt:
-- SWAC-Komponente: User
+# Login (NEEDS TO BE CHECKED AGAIN)
+
+The login functionality secures access to SmartMonitoring.
+The following components are used for the login functionality:
+- SWAC component: User
 - SmartUser
 
-## Funktion 1: Login über die Startseite
+## Function 1: Login via the start page
 
-Vorbedingungen:
-* Frontend ist erreichbar
+Prerequisites:
+- Frontend is reachable
 
-Vorgehen:
-1. Beim Aufruf der Startseite erscheint eine Loginmaske
-  * Benutzername und Passwort sind eingebbar
-  * Nach einem Klick auf den Anmelde-Button wird die Identifikation durchgeführt
-  * Der Nutzer wird auf die Dashboard-Seite weitergeleitet
+Procedure:
+1. When the start page is accessed, a login form appears.
+   - The username and password can be entered.
+   - After clicking the login button, the user is authenticated.
+   - The user is redirected to the dashboard page.
 
-## Funktion 2: Login über eine beliebige Unterseite
+## Function 2: Login via any subpage
 
-Vorbedingungen:
-* Frontend ist erreichbar
-* Der Benutzer ist nicht eingeloggt
+Prerequisites:
+- Frontend is reachable
+- The user is not logged in
 
-Vorgehen:
-1. Beim Aufruf einer beliebigen Unterseite erscheint eine Loginmaske auf blauem Grund. Die Seite dahinter ist nicht sichtbar.
-  * Benutzername und Passwort sind eingebbar
-  * Nach einem Klick auf den Anmelde-Button wird die Identifikation durchgeführt
-  * Der Eingabebereich verschwindet und die Seite wird angezeigt
+Procedure:
+1. When any subpage is accessed, a blue login overlay appears | a login form appears on a blue background. The page behind it is not visible.
+   - The username and password can be entered.
+   - After clicking the login button, the user is authenticated.
+   - The input area disappears and the page is displayed.
 
-## Funktion 3: Login über die Startseite (Touchscreen)
+## Function 3: Login via the start page (touchscreen)
 
-Vorbedingungen:
-* Frontend ist erreichbar
-* Es wird ein Touchscreen verwendet
+Prerequisites:
+- Frontend is reachable
+- A touchscreen is used
 
-Vorgehen:
-1. Beim Aufruf der Startseite erscheint eine Loginmaske
-  * Benutzername und Passwort sind über eine Bildschirmtastatur die eingeblendet wird eingebbar, sobald der Nutzer in das Eingabefeld klickt.
-  * Nach einem Klick auf den Anmelde-Button wird die Identifikation durchgeführt
-  * Der Nutzer wird auf die Dashboard-Seite weitergeleitet
+Procedure:
+1. When the start page is accessed, a login form appears.
+   - The username and password can be entered using an on-screen keyboard that is displayed when the user clicks in the input field.
+   - After clicking the login button, the user is authenticated.
+   - The user is redirected to the dashboard page.
 
-## Funktion 4: Aktivierung und Deaktivierung der Benutzerverwaltung
+## Function 4: Activation and deactivation of user management
 
-Vorgehen:
-1. Über das Administrationsmenü kann die Funktionsverwaltung aufgerufen werden
-2. Mit einem Klick auf "Benutzerverwaltung aktivieren / deaktivieren" kann umgeschaltet werden
+Procedure:
+1. The function management can be accessed via the administration menu.
+2. The setting can be toggled by clicking "Activate/deactivate user management" | "Benutzerverwaltung aktivieren / deaktivieren" 

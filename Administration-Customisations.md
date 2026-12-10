@@ -1,16 +1,18 @@
-Die Customisations sind ein Anpassungen des SmartMonitoring für einen konkreten Anwendungsfall (z.B. für die Dachanlage oder die Luftqualitätsmessungen) Sie sind vom eigentlichen Programmcode des SmartMonitoring getrennt und liegen im Ordner /customisations damit sie separat gesichert und bei einem Update auch separat wieder eingespielt werden können.
+# Customisations
 
-Die folgende Tabelle gibt eine Übersicht über die verfügbaren Customisations:
+Customisations are adaptations of SmartMonitoring for a specific use case (for example, for a rooftop installation or air-quality measurements). They are separate from the core SmartMonitoring code and are stored in the `/customisations` folder so they can be backed up separately and reapplied independently during an update.
 
-| Datei | Erklärung|
-| ------ | ------ |
-| global.css       | Änderungen des Erscheinungsbildes / Festlegen der Bezeichnungen für Einheiten |
-| data/collect.js       | Einstellungen für die Datenerfassungsseite       |
-| data/datadesc.js | Einstellung für die Einfärbung von Werten auf allen Seiten und in Charts |
-| data/survey.js   | Definition der Fragen für die Umfrage basierte Erfassung von Daten |
-| data/sync.js     | Einstellungen für die Datensynchronisation |
-| object/dashboard.js | Einstellungen für das Dashboard |
-| object/scheme.js    | Einstellungen für die schematische Darstellung |
+The following table provides an overview of the available customisations:
+
+| File | Explanation |
+| --- | --- |
+| `global.css` | Changes to the appearance / setting the labels for units |
+| `data/collect.js` | Settings for the data collection page |
+| `data/datadesc.js` | Settings for the colouring of values on all pages and in charts |
+| `data/survey.js` | Definition of questions for survey-based data collection |
+| `data/sync.js` | Settings for data synchronisation |
+| `object/dashboard.js` | Settings for the dashboard |
+| `object/scheme.js` | Settings for the schematic view |
 
 ## global.css
 
@@ -20,35 +22,37 @@ Die folgende Tabelle gibt eine Übersicht über die verfügbaren Customisations:
 
 ## data/survey.js
 
-Beispiel für die Definition einer einzelnen Frage. Die Antwortmöglichkeiten werden in Form von Grafiken dargestellt.
-```
+Example of defining a single question. The answer options are displayed as graphics.
+
+```javascript
 window['custom_questiondef'] = [{
-        id: 1,
-        attr: "feeling",
-        question: 'Wie gef&auml;llt Ihnen gerade das Raumklima?',
-        type: "icon",
-        multiples: "false",
-        required: "true",
-        options: [
-            {
-                value: 1,
-                title: "Schlect",
-                image: '../../customisations/data/survey-smiley-bad.svg'
-            },
-            {
-                value: 2,
-                title: "Geht so",
-                image: '../../customisations/data/survey-smiley-neutral.svg'
-            },
-            {
-                value: 3,
-                title: "Gut",
-                image: '../../customisations/data/survey-smiley-good.svg'
-            }
-        ]
+    id: 1,
+    attr: "feeling",
+    question: 'How do you feel about the room climate right now?',
+    type: "icon",
+    multiples: "false",
+    required: "true",
+    options: [
+        {
+            value: 1,
+            title: "Bad",
+            image: '../../customisations/data/survey-smiley-bad.svg'
+        },
+        {
+            value: 2,
+            title: "So-so",
+            image: '../../customisations/data/survey-smiley-neutral.svg'
+        },
+        {
+            value: 3,
+            title: "Good",
+            image: '../../customisations/data/survey-smiley-good.svg'
+        }
+    ]
 }];
 ```
-Weitere Möglichkeiten die Umfrage zu konfigurieren, werden in der Dokumentation zur Question Komponente von SWAC beschrieben.
+
+Further options for configuring the survey are described in the SWAC documentation for the Question component.
 
 ## data/sync.js
 

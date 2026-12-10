@@ -1,11 +1,13 @@
-# De/Aktivierbare Funktionen
+# Data map
 
-- **Objektdaten:** Erlaubt es dem User Objektdaten anzuzeigen
-- **Zeitleiste:** Erlaubt es dem User die Daten im zeitlichen Verlauf zu betrachten.
-- **Navigation:** Erlaubt es dem User auf der Karte zu Objekten oder beliebigen Orten zu navigieren.
-- **MagicMappers:** Erlaubt es dem User den MagicMapper zu verwenden, mit der eine genauere Standortposition bereitgestellt wird.
-- **Suche:** Erlaubt dem User die Suche nach Orten auf der Karte.
-- **Filtern:** Erlaubt dem User Objekte auf der Karte nach ihrem Typ zu filtern.
-- **Klick-Interaktionen**: Erlaubt es dem User die Klick-Interaktionen auf der Karte zu de/aktivieren.
-- **Standortverfolgung:** Eigenen Standort auf der Karte dauerhaft verfolgen
-- **Hilfe:** Gibt dem User eine Hilfe für die o.g. Funktionen.
+## Toggleable functions
+
+- **Object data:** Allows users to view object data.
+- **Timeline:** Allows users to view data over time.
+- **Navigation:** Allows users to navigate to objects or any location on the map.
+- **MagicMappers:** Allows users to use the MagicMapper, which provides a more precise location.
+- **Search:** Allows users to search for locations on the map.
+- **Filtering:** Allows users to filter objects on the map by type.
+- **Click interactions:** Allows users to toggle the click interactions on the map.
+- **Location tracking:** Allows users to continuously track their own location on the map.
+- **Help:** Provides help with the above functions.
